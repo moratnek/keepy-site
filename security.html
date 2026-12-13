@@ -6,9 +6,9 @@
   <title>安全のしくみ — Keepy</title>
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="apple-touch-icon" href="img/favicon-180.png">
-  <meta name="description" content="Keepyがあなたの記録をどう守っているのか。サーバーを持たない設計、アカウント不要、外に出る通信の全部を説明します。">
+  <meta name="description" content="Keepyがあなたの記録をどう守っているのか。開発者のサーバーを持たない設計、アカウント不要、外に出る通信の全部を説明します。">
   <meta property="og:title" content="安全のしくみ — Keepy">
-  <meta property="og:description" content="Keepyがあなたの記録をどう守っているのか。サーバーを持たない設計、アカウント不要、外に出る通信の全部を説明します。">
+  <meta property="og:description" content="Keepyがあなたの記録をどう守っているのか。開発者のサーバーを持たない設計、アカウント不要、外に出る通信の全部を説明します。">
   <meta property="og:url" content="https://keepy.jp/security.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Keepy">
@@ -189,8 +189,9 @@
     <div class="block">
       <h2><span class="n">1</span>Keepyには、あずかる場所がありません</h2>
       <p>多くのアプリは、あなたが入力した情報を会社のサーバーに預かります。だから安全の話は、どうしても「<strong>漏らさないように管理します</strong>」という約束になります。約束が守られているかどうかは、外からは確かめられません。</p>
-      <p>Keepyは、預かる場所そのものを作っていません。あなたの記録が集まるサーバーが、この世に存在しません。</p>
-      <p class="point">だから「漏らしません」という約束ではなく、<strong>あなたの記録を集める場所が、そもそもありません</strong>。外とやりとりするのは、第5項に書いた場面だけです。</p>
+      <p>Keepyは、預かる場所そのものを作っていません。あなたの記録が開発者のもとに集まるサーバーは、どこにもありません。</p>
+      <p>「端末どうしの同期」をオンにしたときは、記録を、あなたの iCloud の、あなただけが読める場所に置きます。ここは Apple の仕組みの中にある、あなたの場所です。開発者のサーバーではありません。</p>
+      <p class="point">だから「漏らしません」という約束ではなく、<strong>開発者のところに、あなたの記録を集める場所が、そもそもありません</strong>。外とやりとりするのは、第5項に書いた場面だけです。</p>
       <p>会社が事故を起こしても、従業員が持ち出そうとしても、取り出す元がありません。開発者のもとに、あなたの登録内容が届く経路はありません。</p>
     </div>
 
@@ -198,7 +199,7 @@
       <h2><span class="n">2</span>アカウントを作りません</h2>
       <p>メールアドレスも、電話番号も要りません。ダウンロードしたら、そのまま使いはじめられます。</p>
       <p class="point">「<strong>まず個人情報を渡す</strong>」という段階が、はじめから存在しません。</p>
-      <p>やめるときの退会手続きもありません。アプリを消せば、それで終わりです。どこかに残ったアカウントを気にする必要も、削除依頼を出す必要もありません。ただし、iCloud Drive や共有フォルダに置いたバックアップと引き継ぎガイドは、アプリを消しても残ります。いらなくなったら「ファイル」App から削除してください。</p>
+      <p>やめるときの退会手続きもありません。アプリを消せば、それで終わりです。どこかに残ったアカウントを気にする必要も、削除依頼を出す必要もありません。ただし、「端末どうしの同期」をオンにしていたときは、iCloud に置いた記録が、アプリを消しても残ります。iCloud の記録も消したいときは、アプリを消す前に、設定の「端末どうしの同期」をオフにするときに「iCloud の記録も消す」を選んでください。このとき、念のためのバックアップが iCloud Drive の「Keepy」フォルダに作られます。iCloud Drive や共有フォルダに置いたバックアップと引き継ぎガイドも、アプリを消しても残ります。いらなくなったら、最後に「ファイル」App から削除してください。</p>
     </div>
 
     <div class="block">
@@ -227,6 +228,7 @@
           <li class="flow-row k-n"><span class="flow-when">購入の確認・購入</span><span class="flow-to">→ Apple（App Store）</span><span class="flow-what"><b>登録内容なし</b>購入したかどうかの確認と価格の取得。登録内容は渡しません</span></li>
           <li class="flow-row k-w"><span class="flow-when">解約の手続きに進むボタン</span><span class="flow-to">→ Safari で開く窓口・Google 検索</span><span class="flow-what"><b>名前などの言葉だけ</b>検索のときだけ、サービス名と目的の言葉</span></li>
           <li class="flow-row k-e"><span class="flow-when">iCloud Drive へのバックアップ</span><span class="flow-to">→ Apple（iCloud Drive）</span><span class="flow-what"><b>暗号化したまま</b>暗号化したバックアップ（.enc）</span></li>
+          <li class="flow-row k-e"><span class="flow-when">端末どうしの同期（オンにしたときだけ）</span><span class="flow-to">→ Apple（あなたの iCloud）</span><span class="flow-what"><b>暗号化して</b>記録と設定、復活カギ、家族用のパスコード、登録した iPhone・iPad のロック解除パスコード</span></li>
           <li class="flow-row k-r"><span class="flow-when">共有フォルダへの書き出し</span><span class="flow-to">→ 選んだフォルダと、共有したご家族</span><span class="flow-what"><b>読める文書を含む</b>暗号化したバックアップ（.enc）と、暗号化していない引き継ぎガイド（PDF）</span></li>
           <li class="flow-row k-r"><span class="flow-when">共有シートで渡す</span><span class="flow-to">→ ご自身で選んだ先</span><span class="flow-what"><b>読める文書を含む</b>暗号化したバックアップ（.enc）、引き継ぎガイド（PDF）、「Keepyの使い方を家族に送る」の文</span></li>
           <li class="flow-row k-r"><span class="flow-when">お問い合わせ</span><span class="flow-to">→ 開発者（メール）</span><span class="flow-what"><b>読める文書を含む</b>ご自身で書いた本文と、アプリの版など。送る前に確かめられます</span></li>
@@ -286,6 +288,19 @@
         </div>
 
         <div class="wire-item">
+          <h3>端末どうしの同期をオンにしているとき<span class="k">オンにしたときだけ</span></h3>
+          <dl class="wire-dl">
+            <dt>送るもの</dt>
+            <dd><strong>記録と設定</strong>。復活カギ、家族用のパスコード、登録した iPhone・iPad のロック解除パスコードも送ります。どれも Apple の仕組みで暗号化して置かれます。外観・自動ロック・Face ID の設定は、iPhone・iPad ごとに別々で、送りません</dd>
+            <dt>いつ</dt>
+            <dd>設定の「端末どうしの同期」をオンにしている間、自動で。初めはオフです。オンにできるのはオーナーだけで、iCloud へのサインインが要ります</dd>
+            <dt>相手</dt>
+            <dd>Apple（iCloud）。<strong>あなたの iCloud の、あなただけが読める場所</strong>に置かれ、同じ Apple アカウントで iCloud にサインインしている、ご自身の iPhone・iPad などとだけそろえます。開発者のサーバーは使いません</dd>
+          </dl>
+          <p class="wire-note">記録を消すと、ほかの iPhone・iPad からも消えます。同期はバックアップの代わりにはならないので、バックアップは別に続けてください。同期をオフにするときは、iCloud の記録を残すか消すかを選べます（最初は「残す」が選ばれています）。</p>
+        </div>
+
+        <div class="wire-item">
           <h3>共有フォルダに書き出すとき<span class="k">設定したとき</span></h3>
           <dl class="wire-dl">
             <dt>置くもの</dt>
@@ -337,7 +352,7 @@
       <h2><span class="n">7</span>疑うなら、確かめられます</h2>
       <p>ここまでの説明を信じてもらう必要はありません。<strong>ご自身の手元で確かめられます</strong>。</p>
       <p>いちばん簡単な方法は、<strong>機内モードにすること</strong>です。通信を全部止めた状態で、Keepyを使ってみてください。</p>
-      <p>記録の追加も、編集も、家族への引き継ぎの設定も、通知も、バックアップの書き出しも、今までどおりできます。できなくなるのは、<strong>まだ持っていないロゴを取ってくること、購入画面の価格の表示、購入と購入の復元、iCloud Drive への同期、リンク先を開くこと</strong>です。</p>
+      <p>記録の追加も、編集も、家族への引き継ぎの設定も、通知も、バックアップの書き出しも、今までどおりできます。できなくなるのは、<strong>まだ持っていないロゴを取ってくること、購入画面の価格の表示、購入と購入の復元、iCloud Drive への同期、端末どうしの同期、リンク先を開くこと</strong>です。</p>
       <p>記録を使うのに通信が要らない、ということは、<strong>記録を預かるサーバーに頼っていない</strong>ということです。</p>
     </div>
 
@@ -353,7 +368,7 @@
 
     <p class="tail">
       法的な記載は<a href="privacy.html">プライバシーポリシー</a>をご覧ください。ロゴの取得先の詳細は<a href="privacy.html#external">第3項</a>に記載しています。<br>
-      このページの内容は実装と照らして確認しています（最終確認日: 2026年9月27日）。
+      このページの内容は実装と照らして確認しています（最終確認日: 2026年12月14日）。
     </p>
 
   </div>

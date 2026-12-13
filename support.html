@@ -222,7 +222,7 @@
         iPadでも使えますか？
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
-      <div class="faq-a">使えます。iPad では画面の左のサイドバーから各画面へ移動し、一覧と詳細を横に並べて見られます。縦向き・横向きのどちらでも使えます。iPhone と同じ App Store のアプリなので、購入も共通です。</div>
+      <div class="faq-a">使えます。iPad では画面の左のサイドバーから各画面へ移動し、一覧と詳細を横に並べて見られます。縦向き・横向きのどちらでも使えます。iPhone と同じ App Store のアプリなので、購入も共通です。同じ Apple アカウントで iCloud にサインインしていれば、iPhone と iPad のそれぞれで設定の「端末どうしの同期」をオンにすると、記録と設定が自動で同じになります（初めはオフです。iPhone と iPad の両方に記録があるときは、どちらの記録を使うかを選びます。記録は混ざりません。外観・自動ロック・Face ID の設定は、端末ごとに別々です）。</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)">
@@ -327,7 +327,7 @@
         データはどこに保存されますか？
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
-      <div class="faq-a">登録した記録は、お使いの端末内にAES-256で暗号化して保存されます。開発者のサーバーはなく、開発者がデータを閲覧することはできません。バックアップは暗号化したファイルとして、iCloud Drive（復活カギの発行後は自動）やお選びの場所に保存されます。<br><span class="note-inline">※ サービスのロゴの取得などで通信します。<a href="security.html#gate5">外に出る通信の全部</a></span></div>
+      <div class="faq-a">登録した記録は、お使いの端末内にAES-256で暗号化して保存されます。開発者のサーバーはなく、開発者がデータを閲覧することはできません。バックアップは暗号化したファイルとして、iCloud Drive（復活カギの発行後は自動）やお選びの場所に保存されます。「端末どうしの同期」をオンにしたときは、記録と設定が、あなたの iCloud の、あなただけが読める場所に、Apple の仕組みで暗号化して置かれます（初めはオフです。この場合も開発者のサーバーは使いません）。<br><span class="note-inline">※ サービスのロゴの取得などで通信します。<a href="security.html#gate5">外に出る通信の全部</a></span></div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)">
@@ -397,7 +397,7 @@
         アプリを削除したらデータはどうなりますか？
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
-      <div class="faq-a"><strong>端末内のデータは消えます。</strong>Keepy は記録を開発者のサーバーに置いていません。端末から消すと、開発者に頼んでも取り戻せません。iCloud Drive などに書き出した暗号化ファイル（.enc）が無いと、復元のもとがなくなります。<br><br>入れ直す予定がある場合や、機種変更の前には、必ず「設定 → バックアップ」で暗号化ファイル（.enc）を書き出し、復活カギ（8語）も控えてから削除してください。この2つが揃っていれば、新しい端末で元どおりに戻せます。</div>
+      <div class="faq-a"><strong>端末内のデータは消えます。</strong>Keepy は記録を開発者のサーバーに置いていません。端末から消すと、開発者に頼んでも取り戻せません。iCloud Drive などに書き出した暗号化ファイル（.enc）が無いと、復元のもとがなくなります。「端末どうしの同期」をオンにしていたときは、iCloud に置いた記録は、アプリを削除しても残ります。ただし、同期はバックアップの代わりにはなりません。<br><br>入れ直す予定がある場合や、機種変更の前には、必ず「設定 → バックアップ」で暗号化ファイル（.enc）を書き出し、復活カギ（8語）も控えてから削除してください。この2つが揃っていれば、新しい端末で元どおりに戻せます。</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)">
