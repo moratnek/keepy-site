@@ -1,46 +1,68 @@
 # keepy-site
 
-Keepy アプリの公式サイト。**GitHub Pages が `main` を直配信**しているため、`main` への push ＝即公開。
+事業者 Keepy のサイト（App Store での販売元名は Keepy (Japan)）。アプリごとのページは下のフォルダに置く。**GitHub Pages が `main` を直配信**しているため、`main` への push ＝即公開。
 
 - 公開URL: **https://keepy.jp**（カスタムドメイン・`CNAME` 参照。2026-07-18 に github.io から移行・HTTPS 有効）
 - リポジトリ: https://github.com/moratnek/keepy-site
 
-## ファイル構成（2026-10-08・骨組みの再構成の途中）
+## ファイル構成（2026-12-23・事業者のサイトに作り替え）
 
 ```
-index.html      — トップ（2026-08-12 に全面刷新。物語順の機能紹介・料金・セキュリティ）
-features.html   — 機能を見る（機能紹介 9節・交互レイアウト。2026-10-08 に「使い方」から改名）
-start.html      — 使い始める（新規・準備中・noindex）
-manual.html     — 使い方マニュアルの目次（2026-10-08 から目次だけ。メニュー名は「設定する」）
-manual-<節の名>.html — マニュアルの各節（13 ページ。バックアップ・復活カギ・機種変更・チェックイン・金額変更の予告・外貨建て・レポート・決済方法・解約・家族モード・通知の種類・ウィジェット・プレミアム）
-guide.html      — 引き継ぎガイド（#handover＝アプリの案内の着地先。アドレスと #handover は変えない）
-family.html     — ご家族の方へ（入口・新規・準備中・noindex）
-family-phone.html / family-file.html / family-lost.html — ご家族の方への場面ごとのページ（新規・準備中・noindex）
-support.html    — サポート（FAQ・問い合わせ）
-security.html   — 安全のしくみ
-privacy.html    — プライバシーポリシー
-tokushoho.html  — 特定商取引法に基づく表記（日英併記）
-press.html      — プレス関係者向け
-404.html        — 存在しない URL の受け皿（GitHub Pages がルートの 404.html を自動で使う）
+index.html      — 事業者のトップ（アプリのカード・運営者情報・お問い合わせ）
+about.html      — 運営者情報（日英）
+press.html      — プレスの入口（アプリごとの資料へ）
+404.html        — 存在しないアドレスの受け皿（どの深さでも出るので、参照は全部 / から書く）
+site.css        — 上の 4 枚の骨組み
+<名前>.html     — 2026-12 までの Keepy のページの場所。/keepy/ へ送るだけのページ（25 枚・期限なしで残す）
+                  manual.html は、#backup のような印が付いて来た人を /keepy/manual-backup.html へ送る
+sitemap.xml     — ページを足したら直す
 
-keepy.css       — 共通スタイルの単一ソース（色・浮遊ナビ・フッター・body）
-                  ページ固有のスタイルは各ページの <style> に残す
-keepy.js        — 共通スクリプト（モバイルのメニュー開閉だけ）
-fonts/          — 本文書体 BIZ UDPGothic の自前ホスティング（woff2 248本＋CSS＋OFL.txt）
-                  外部CDNを踏まないための実体。中身は触らない（再生成手順は下の「編集時のルール」）
-images/         — 機能紹介・トップ用スクショ（750px・width/height 属性つき）
-img/            — マニュアル・ガイド用スクショ／favicon／OGP（同じく 750px 作法）
-docs/           — 内部の設計メモ・デザイン試作（.gitignore 対象・公開されない）
-tools/          — 運用スクリプト（release_appstore_link.py＝公開時の導線切り替え）
+keepy/          — Keepy（アプリ）のページ
+  index.html      アプリ紹介／features.html 機能を見る／start.html 使い始める
+  manual.html     マニュアルの目次／manual-<節の名>.html 各節（13 ページ）
+  guide.html      引き継ぎガイド（#handover＝アプリの案内の着地先。変えない）
+  family.html・family-phone・family-file・family-lost  ご家族の方へ
+                  （family.html は、アプリが作る引き継ぎガイドに印刷するアドレス。変えない）
+  support.html・security.html・privacy.html・tokushoho.html・press.html
+  keepy.css・keepy.js   Keepy のページの共通スタイルとメニュー
+  images/・img/         画面の画像
+
+fonts/          — 本文書体 BIZ UDPGothic（全ページで / から読む。中身は触らない）
+img/            — favicon・公式の App Store バッジ・共有用の画像
+                  ogp.png＝Keepy のページ用（SNS に共有済み。動かさない）／ogp-top.png＝事業者のページ用
+                  logo-keepy.svg＝事業者のロゴ／logo-keepy-small.svg＝小さい所用（かすれ無し・ページの左上）／logo-keepy.png＝構造化データ用
+press/          — Keepy の報道向けの素材（動かさない）
+docs/           — 内部の設計メモ（.gitignore 対象・公開されない）
+tools/          — 点検の道具（下）
 ```
+
+ほかのアプリのページも、アプリごとのフォルダに置く。まだ公開していないアプリの名前は、このリポジトリのどこにも書かない（リポジトリも README も公開されている）。
+
+## 公開の前に必ず動かす
+
+```bash
+python3 tools/check_site.py            # リンク切れ・転送・計測の札・バッジ・宛先・著作権表示など
+python3 tools/make_sizes.py --check    # 画像の宣言と実寸（keepy/）
+python3 tools/check_labels.py          # 「」の中の名前がアプリにあるか（keepy/）。2026-12-23 の時点で、前からの 11 件が出る＝増えていないかを見る
+```
+
+手元で見るときは `python3 -m http.server`（参照が / から始まるので、ファイルを直接開くと崩れる）。
+
+## App Store のボタン
+
+- Apple 公式のバッジ（英語版・`/img/badge-app-store-en-black.svg`）を全ページで使う（2026-12-23）。文字のボタンに戻さない
+- Apple の決まり＝高さ 40px 以上・まわりに高さの 1/4 以上の余白・変形／動き／影／色替えをしない（.rise の中に入れない）
+- Apple のクレジットの行は、トップのフッターに 1 回だけ
+- 例外は keepy/press.html の「アプリの基本情報」のアドレスだけ（記事を書く人が写し取るため）
+- 次のアプリが App Store に出た日に直す所：トップ（2 枚目のカード・題名の下の説明・バッジの扱い・クレジット）／404 の道／運営者情報（アプリの行・サポート）／プレスの入口／sitemap.xml
 
 ## デザイン（2026-08-12 刷新）
 
 - クリーム地（`#FBF7EF`）＋**インディゴ1色**のアクセント。テラコッタはアプリアイコンの中だけ
-- ヘッダーは**画面の上に浮くピル型ナビ**（全ページ共通）。768px 以下はハンバーガー→全画面メニュー
-  - **中身は全ページ同じ5項目**（トップ・使い方・引き継ぎガイド・マニュアル・サポート）。
+- ヘッダーは**画面の上に浮くピル型ナビ**（全ページ共通）。800px 以下はハンバーガー→全画面メニュー
+  - **中身は全ページ同じ6項目**（アプリ紹介・使い始める・設定する・ご家族の方へ・安全のしくみ・サポート）。
     ページごとに項目を変えない。いま見ているページはインディゴ＋淡い下地で示す
-  - ダウンロード導線は**ヘッダーに置かない**（2026-08-12 に撤去）。フッターに1つ置く
+  - ダウンロード導線は**ヘッダーに置かない**（2026-08-12 に撤去）。フッターに1つ置く（index・features・guide は本文にあるので、フッターには置かない）
   - **ナビは `position: fixed` ＝場所を取らない**ので、下位ページは `<body class="has-nav">` で
     上の余白を確保する。これを外すと本文がナビの下に潜る
 - 試作と比較検討の記録は `docs/redesign/`
@@ -48,8 +70,8 @@ tools/          — 運用スクリプト（release_appstore_link.py＝公開時
 
 ## App Store 申請で使用している URL
 
-- プライバシーポリシー: `https://keepy.jp/privacy.html`
-- サポート: `https://keepy.jp/support.html`
+- プライバシーポリシー: `https://keepy.jp/keepy/privacy.html`（App Store Connect を直すまでは、古い `https://keepy.jp/privacy.html` から転送される）
+- サポート: `https://keepy.jp/keepy/support.html`（同じく `https://keepy.jp/support.html` から転送）
 
 ## 編集時のルール
 
@@ -62,13 +84,12 @@ tools/          — 運用スクリプト（release_appstore_link.py＝公開時
   - **`fonts/` は Google Fonts が配信する unicode-range 分割ファイルを丸ごと持ってきたもの**。
     ブラウザはページに出てくる文字を含むファイルだけを読む（全 3.92MB が落ちるわけではない）。
     **全文字ぶん揃えてあるので、文言を増やしても字が欠けることはない**
-  - **このサイトは外部ホストへの通信が 0 件**（解析タグもCDNも無い）。
-    フォントをCDN参照に変えるとその前提が崩れるので、変えるときは privacy.html の記述も見直す
-- **`keepy.css` を直したら、全8ページの `?v=` を1つ上げる**（キャッシュ破棄。2026-08-14 に v=4→v=5）。
-  `404.html` だけ参照が**絶対パス**（`/keepy.css` `/fonts/...`）なので置換漏れに注意
+  - 外部への通信は、計測の札（Cloudflare Web Analytics・Cookie なし）だけ。書体も CDN から読まない
+- **`keepy/keepy.css` を直したら、keepy/ の全27ページの `?v=` を1つ上げる**（キャッシュ破棄。2026-12-23 に v=7）。
+  `site.css` を直したら、いちばん上の4枚の `?v=` を上げる
 - **画像は 750px にリサイズして置く**（最大表示幅 220px × Retina 3x に十分。原寸を置くと1枚 2MB 超になる）。
   `<img>` には `width`/`height` 属性と `loading="lazy"` を付ける。
-  **生成＝`python3 tools/make_sizes.py <原本 1320×2868> images/<name>.png`**（750/422/211・`images/` は高さ 1630・`img/` は 1629・シャープ処理なし）／**照合＝`python3 tools/make_sizes.py --check`**（全ページの宣言と実寸）。撮り方・罠・差し替えの手順＝Claude スキル `capture-marketing-screenshots`（2026-09-02 新設。それまでこの手順は daily 2026-08-22 にしか無かった）
+  **生成＝`python3 tools/make_sizes.py <原本 1320×2868> keepy/images/<name>.png`**（750/422/211・`keepy/images/` は高さ 1630・`keepy/img/` は 1629・シャープ処理なし）／**照合＝`python3 tools/make_sizes.py --check`**（全ページの宣言と実寸）。撮り方・罠・差し替えの手順＝Claude スキル `capture-marketing-screenshots`（2026-09-02 新設。それまでこの手順は daily 2026-08-22 にしか無かった）
 - 料金・機能の記述は**アプリの実態と一致させる**（無料枠=サブスク3件/カード1枚/資産1件・**¥3,480 買い切り**）。📜 2026-09-11 に ¥2,480 → ¥3,480 へ値上げ済み（この行は 2026-09-20 まで ¥2,480 のままだった＝**従うと公開中のページを古い価格に戻してしまう**）
 - 外部リンクの `target="_blank"` には `rel="noopener"` を付ける
 - フッターの **Logo.dev 帰属表示は必須**（無料プランの商用利用条件・2026-08-04 追加）
@@ -81,33 +102,3 @@ tools/          — 運用スクリプト（release_appstore_link.py＝公開時
 
 > ダウンロード導線の公開（1.0＝2026-08-23）と ¥2,480 → ¥3,480 の値上げ（2026-09-11）は**どちらも完了**。
 > 実測（2026-09-20）＝公開中の index.html に実 URL が 2 本・「準備中」0 件・`¥3,480` が 2 か所・`¥2,480` は 0 件。
-
-## 📜 公開時に残っていた作業（App Store 審査通過後）
-
-- **ダウンロード導線を公開状態にする＝スクリプト1本で済む**（2026-08-22 新設）
-
-  ```bash
-  python3 tools/release_appstore_link.py            # 下見（何も書かない）
-  python3 tools/release_appstore_link.py --apply    # 実行
-  ```
-
-  対象は `<!-- APPSTORE_LINK -->` マーカーの **全9ページ・14箇所**
-  （index 3／features 3／guide 2／manual・support・security・privacy・tokushoho・404 各1。
-  **2026-08-22 実測**。⚠️ 以前ここには「8ページ・13箇所」と書いてあったが、
-  8/21 に `security.html` が増えて古くなっていた）。
-
-  🔴 **href を差し替えるだけでは終わらない**。スクリプトは3つまとめてやる:
-  1. `href="#"` → `https://apps.apple.com/jp/app/id6786194974`
-  2. トップのヒーロー2つの ` is-disabled` と `aria-disabled="true"` を外す
-     （これを忘れると**ボタンが灰色のまま押せない**）
-  3. ラベルの「（準備中）」を消す
-
-  実行後は取りこぼしを自動で検算する（href / 無効化 / ラベルの3点）。
-  戻すには `--apply --revert`（往復して元ファイルとバイト一致することを確認済み）。
-
-  ⚠️ `keepy.css` の `a[data-appstore][href="#"]` が無効化の本体なので、**CSS は触らない**
-  （href を入れた時点で自動的に効かなくなる）。
-  ⚠️ **トップだけフッターの導線を CSS で隠している**（すぐ上のクロージングに同じボタンがあるため）。
-  マーカー自体は残してあるので置換の対象からは外さないこと
-- 1.0 公開から1ヶ月後（または先着100名到達時）に **¥2,480 → ¥3,480 へ値上げ**し、
-  index.html の料金表を実態化（Obsidian Dashboard のリリースTODO 参照）

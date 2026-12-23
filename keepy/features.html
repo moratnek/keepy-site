@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>機能を見る — Keepy</title>
+  <link rel="canonical" href="https://keepy.jp/keepy/features.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <meta name="description" content="Keepyの主な機能。サブスク一括管理・レポート・通知・資産管理・終活ノート・家族への引き継ぎ。">
+  <meta property="og:title" content="機能を見る — Keepy">
+  <meta property="og:description" content="Keepyの主な機能。サブスク一括管理・レポート・通知・資産管理・終活ノート・家族への引き継ぎ。">
+  <meta property="og:url" content="https://keepy.jp/keepy/features.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Keepy">
+  <meta property="og:image" content="https://keepy.jp/img/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 本文書体 BIZ UDPGothic（自前ホスティング・外部CDNを踏まない）。keepy.css より先に読む -->
+  <link rel="stylesheet" href="/fonts/bizudpgothic.css?v=1">
+  <link rel="stylesheet" href="keepy.css?v=7">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+
+    /* ── ヒーロー ── */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 24px 64px;
+      text-align: center;
+    }
+    .hero-label {
+      display: inline-block;
+      background: var(--indigo-lt);
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--indigo);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text2);
+      margin-bottom: 36px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.8; }
+    .btn-secondary {
+      background: var(--bg2);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 0.5px solid var(--border);
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: var(--border); }
+
+    /* ── 課題提起バナー ── */
+    .problem {
+      background: var(--bg2);
+      padding: 64px 24px;
+    }
+    .problem-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .problem h2 {
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .problem p {
+      font-size: 15px;
+      color: var(--text2);
+      margin-bottom: 32px;
+    }
+    .stat-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 20px 24px;
+      border: 0.5px solid var(--border);
+      min-width: 160px;
+      flex: 1;
+      max-width: 200px;
+    }
+    .stat-num {
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text2);
+    }
+    .stat-source {
+      font-size: 11px;
+      color: var(--text2);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ── 機能セクション共通 ── */
+    .feature-section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .feature-section.reverse { direction: rtl; }
+    .feature-section.reverse > * { direction: ltr; }
+
+    .feature-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 3px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .feature-label.indigo { background: var(--indigo-lt); color: var(--indigo); }
+    .feature-label.terra  { background: var(--terra-lt);  color: var(--terra);  }
+    .feature-label.green  { background: var(--green-lt);  color: var(--green);  }
+
+    .feature-text h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .feature-text p {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .feature-points {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .feature-point-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* ── iPhoneモックアップ共通 ── */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ── セパレーター ── */
+    .section-divider {
+      background: var(--bg2);
+      height: 1px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ── セキュリティバナー ── */
+    .security {
+      background: var(--indigo);
+      padding: 64px 24px;
+    }
+    .security-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .security h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+    .security p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+    }
+    .security-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .security-badge {
+      background: rgba(255,255,255,0.12);
+      border: 0.5px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── CTAバナー ── */
+    .cta-section {
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .cta-section p {
+      font-size: 15px;
+      color: var(--text2);
+      margin-bottom: 32px;
+    }
+
+
+    /* ── レスポンシブ ── */
+    @media (max-width: 680px) {
+      .feature-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 56px 24px;
+      }
+      .feature-section.reverse { direction: ltr; }
+      .stat-card { min-width: 120px; }
+    }
+  </style>
+</head>
+<body class="has-nav">
+
+<!-- ヘッダー -->
+  <nav class="nav-island" aria-label="メイン">
+    <a class="nav-brand" href="/keepy/">
+      <svg width="26" height="26" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0" y="0" width="1024" height="1024" rx="224" fill="#ffffff"/>
+        <circle cx="512" cy="512" r="460" fill="#F2EDE3"/>
+        <path d="M307 85 L307 750 L512 622 L717 750 L717 85 Z" fill="#3B5FCC"/>
+        <path d="M392 443 L476 537 L640 322" fill="none" stroke="#ffffff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="717" cy="757" r="180" fill="#ffffff"/>
+        <circle cx="717" cy="757" r="162" fill="#D9623A"/>
+        <text x="717" y="818" text-anchor="middle" font-size="150" font-weight="500" fill="#ffffff" font-family="-apple-system, sans-serif">¥</text>
+      </svg>
+      <span>Keepy</span>
+    </a>
+    <div class="nav-links">
+      <a class="page" href="/keepy/">アプリ紹介</a>
+      <a class="page" href="start.html">使い始める</a>
+      <a class="page" href="manual.html">設定する</a>
+      <a class="page" href="family.html">ご家族の方へ</a>
+      <a class="page" href="security.html">安全のしくみ</a>
+      <a class="page" href="support.html">サポート</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- モバイル用フルスクリーンメニュー -->
+  <div class="menu-veil" id="menuVeil">
+    <a href="/keepy/">アプリ紹介</a>
+    <a href="start.html">使い始める</a>
+    <a href="manual.html">設定する</a>
+    <a href="family.html">ご家族の方へ</a>
+    <a href="security.html">安全のしくみ</a>
+    <a href="support.html">サポート</a>
+  </div>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <span class="hero-label">iOS 17以上 · iPhone・iPad対応 · 買い切り</span>
+  <h1>サブスクを、<em>一冊に。</em><br>大切なものも、一冊に。</h1>
+  <p class="hero-sub">毎月いくら払っているか把握できていますか？Keepyはサブスクや分割払いなど毎月続く支払いの管理から、家族への大切な記録まで、一冊にまとめます。</p>
+  <div class="hero-btns">
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6786194974"><img src="/img/badge-app-store-en-black.svg" width="132" height="44" lang="en" alt="Download on the App Store"></a>
+    <a class="btn-secondary" href="#subscriptions">機能を見る</a>
+  </div>
+
+  <!-- ヒーローモックアップ（実際のスクリーンショット3画面） -->
+  <div style="display:flex; gap:16px; justify-content:center; align-items:center; flex-wrap:wrap;">
+    <div class="phone">
+      <img srcset="images/ss_03_schedule-211.png?v=3 211w, images/ss_03_schedule-422.png?v=3 422w, images/ss_03_schedule.png?v=3 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_03_schedule.png?v=3" alt="支出レポート" loading="lazy">
+    </div>
+    <div class="phone">
+      <img srcset="images/ss_06_family_subscriptions-211.png?v=20261221 211w, images/ss_06_family_subscriptions-422.png?v=20261221 422w, images/ss_06_family_subscriptions.png?v=20261221 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_06_family_subscriptions.png?v=20261221" alt="サブスク一覧（家族モード）" loading="lazy">
+    </div>
+    <div class="phone">
+      <img srcset="images/ss_checklist-211.png 211w, images/ss_checklist-422.png 422w, images/ss_checklist.png?v=2 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_checklist.png?v=2" alt="手続きチェックリスト" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 課題提起 -->
+<section class="problem">
+  <div class="problem-inner">
+    <h2>使っていないサブスク、<br>放置していませんか？</h2>
+    <p>「多い・高い」よりも問題なのは、解約し忘れと見直し不足。気づかないうちに、使っていないサービスに払い続けていませんか？</p>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">69.4%</div>
+        <div class="stat-label">解約を検討した<br>経験がある人</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">約2割</div>
+        <div class="stat-label">使っていないのに<br>解約し忘れている人</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">58.5%</div>
+        <div class="stat-label">見直して解約し<br>年1万円ほど節約</div>
+      </div>
+    </div>
+    <p class="stat-source">出典：Appliv（ナイル株式会社）調べ（2024年2月・605人／調査実施：ジャストシステム）／家計診断・相談サービス「オカネコ」（株式会社400F）調べ（2025年12月・330人）</p>
+  </div>
+</section>
+
+<!-- 機能0: かんたんに始められる -->
+<section class="feature-section reverse" id="onboarding">
+  <div class="feature-text">
+    <span class="feature-label green">🚀 かんたんスタート</span>
+    <h2>はじめてでも、<br>迷わず始められる。</h2>
+    <p>「はじめる準備」チェックリストが、口座・カード・サブスクの登録を順番にご案内。Apple IDやキャリア決済・PayPal経由の支払いも「決済方法」として引き落とし元のカード・口座まで紐づけられるので、「何がどこから引き落とされるか」をサブスク→カード→口座の順にたどれます。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--green);"></div>
+        <span>口座→カード→サブスクの順で、支払いのつながりが自然に整う</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--green);"></div>
+        <span>「はじめる準備」で登録もれを防ぎ、最初の一歩で迷わない</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--green);"></div>
+        <span>各ステップはスキップでき、あとから登録もできる</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_checklist_home-211.png?v=20261221 211w, images/ss_checklist_home-422.png?v=20261221 422w, images/ss_checklist_home.png?v=20261221 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_checklist_home.png?v=20261221" alt="はじめる準備チェックリスト" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能1: 続く支払いの管理（旧「サブスク管理」・2026-08-22 に呼称を拡張） -->
+<section class="feature-section" id="subscriptions">
+  <div class="feature-text">
+    <span class="feature-label indigo">📋 続く支払いの管理</span>
+    <h2>続く支払いを、<br>ひとつの画面で。</h2>
+    <p>Netflix、Spotify、Disney+などのサブスクに加えて、ペイディなどの分割あと払いや携帯の端末代金のように「毎月決まった額が、終わりまで引かれ続けるもの」も同じ一覧に。「今月払う額」と、今日から1年の間に来る支払いを足した「これから 1 年で」を自動で計算します。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>200件以上のサービスをプリセットから選ぶだけで登録。サービスロゴも自動表示</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>年払いも、1回に払う額のまま一覧に表示（例：¥12,000/年）</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>分割払いは「決まった回数まで」で登録。支払いの前に「3回目／全10回」のようにお知らせし、払い終えると自動で「完済」に</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>使わなくなったサブスクは「解約する」で記録。再開もワンタップで簡単に</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>使っていないサブスクは「見直し候補」に。解約した場合の年間節約額を提示</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>光回線・携帯の縛り期間も管理。契約の更新月が近づくとお知らせ</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>ホーム画面ウィジェットで支払いの進捗をひと目に</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_01_list-211.png?v=3 211w, images/ss_01_list-422.png?v=3 422w, images/ss_01_list.png?v=3 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_01_list.png?v=3" alt="サブスク一覧画面" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能2: 支出レポート -->
+<section class="feature-section reverse" id="schedule">
+  <div class="feature-text">
+    <span class="feature-label indigo">📊 支出レポート</span>
+    <h2>毎月の支出を振り返り、<br>ムダを「見直し候補」に。</h2>
+    <p>月ごとの支出をグラフで確認。支払済みと予定を分けて表示し、カテゴリ別の内訳まで把握できます。さらに、使っていないと答えたサブスクは「見直し候補」として提示——解約した場合の年間節約額を示して、見直しを後押しします。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--red);"></div>
+        <span>使ってないサブスクを「見直し候補」に集約。年間の節約額を提示し、その場で解約を記録</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--green);"></div>
+        <span>月ごとの支出推移をバーグラフで表示・タップで月を切替</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--green);"></div>
+        <span>支払済み／予定／合計を分けて集計</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--green);"></div>
+        <span>カテゴリ別の内訳をグラフで可視化</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--green);"></div>
+        <span>その月の支払いを日付順に一覧表示</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_03_schedule-211.png?v=3 211w, images/ss_03_schedule-422.png?v=3 422w, images/ss_03_schedule.png?v=3 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_03_schedule.png?v=3" alt="支出レポート画面（見直し候補つき）" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能2.5: 月次まとめ -->
+<section class="feature-section" id="monthly-summary">
+  <div class="feature-text">
+    <span class="feature-label indigo">📅 先月のまとめ</span>
+    <h2>毎月1日、<br>まとめが届く。</h2>
+    <p>月が変わると「先月のサブスクレポート」を通知でお届け。タップすると、先月1ヶ月の支払いを1画面で振り返れます。金額の羅列ではなく、「なぜ増えたのか」「どこを見直せるか」まで教えてくれます。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>支払い合計と前月比。増減の理由をサブスク別に短く説明</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>新規・解約・金額変更・年払いなど、その月の出来事をひとまとめに</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>「使ってない」のに支払ったサブスクは、見直しのヒントとして提示</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>これから1年で払う額も表示。レポートの過去月からいつでも見返せます</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>毎年1月1日には、昨年1年を振り返る「年間サブスクレポート」の通知も届きます</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_monthly_summary-211.png?v=20261221 211w, images/ss_monthly_summary-422.png?v=20261221 422w, images/ss_monthly_summary.png?v=20261221 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_monthly_summary.png?v=20261221" alt="月次まとめ画面。支払い合計・カテゴリ内訳・見直しのヒント・これから1年で払う額" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能2.6: ウィジェット -->
+<section class="feature-section reverse" id="widget">
+  <div class="feature-text">
+    <span class="feature-label terra">📱 ウィジェット</span>
+    <h2>ホーム画面で、<br>見張れる。</h2>
+    <p>アプリを開かなくても、ホーム画面のウィジェットが今月の支払いを見張ってくれます。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>中サイズは今月の合計と支払いの進捗バー、次の支払いまで表示</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>小サイズは次の支払いにフォーカス。サービス名・金額・あと何日かをひと目で</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>大・特大サイズは、カードの引き落とし（参考値）とこれからの支払いまで一覧に</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>金額を伏せる設定にも対応。人に見られても安心</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_widgets_home-211.png?v=4 211w, images/ss_widgets_home-422.png?v=4 422w, images/ss_widgets_home.png?v=4 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_widgets_home.png?v=4" alt="ホーム画面のKeepyウィジェット。中サイズは今月の合計・進捗と次の支払い、大サイズはカードの引き落としとこれからの支払い" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能3: 通知 -->
+<section class="feature-section" id="notifications">
+  <div class="feature-text">
+    <span class="feature-label amber" style="background:#FDF8F0; color:#C0885A;">🔔 スマート通知</span>
+    <h2>支払い日を、<br>見逃さない。</h2>
+    <p>サブスクの支払い日や無料トライアルの終了を見逃さないよう、必要なタイミングで通知します。使っているかどうかも、更新前にアプリから確認します。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--amber);"></div>
+        <span>支払い日の3日前（月払い以外は7日前）と前日に通知（日数は変更可能）</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--amber);"></div>
+        <span>無料トライアルが終わる3日前と前日にお知らせ（課金は終わった翌日から）</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--amber);"></div>
+        <span>しばらく利用状況を記録していないサブスクは、更新前に「まだ使っていますか？」と確認</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--amber);"></div>
+        <span>支払いの記録があれば毎月1日に「先月のサブスクレポート」・毎年1月1日に年間レポート。タップでレポート画面へ</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_notification-211.jpg 211w, images/ss_notification-422.jpg 422w, images/ss_notification.jpg?v=3 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_notification.jpg?v=3" alt="ロック画面に届く更新3日前の通知" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能3.5: カード引き落とし（2026-08-05 追加・build 16/17 の訴求） -->
+<section class="feature-section reverse" id="card-withdrawal">
+  <div class="feature-text">
+    <span class="feature-label indigo">💳 カード引き落とし</span>
+    <h2>どのカードから、<br>いくら落ちるか。</h2>
+    <p>サブスクをカードに紐づけると、カードごとに「12月請求分」のように、その月に請求される額をひと目で確認。引き落とし日を設定すれば、前日に「明日は◯◯カードの引き落とし日です」とKeepy登録分の合計金額つきで通知します。請求が来てから驚く、をなくします。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>券面デザインのカード一覧に、その月に請求される額を表示。引き落とし日の前日9時に通知（金額はKeepyに登録したサブスク分の参考値）</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>Apple ID・d払いなどのキャリア決済・PayPal経由の支払いも、引き落とし元のカード・口座まで紐づけ</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--indigo);"></div>
+        <span>口座詳細では「この口座からの引き落とし」をカード経由・直接に分けて合算</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_cards-211.png?v=3 211w, images/ss_cards-422.png?v=3 422w, images/ss_cards.png?v=3 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_cards.png?v=3" alt="カード一覧。券面ごとに、その月に請求されるサブスクの額（12月請求分）を表示" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能4: 終活ノート -->
+<section class="feature-section" id="ending-note">
+  <div class="feature-text">
+    <span class="feature-label terra">💌 終活ノート</span>
+    <h2>大切な人へ、<br>残せるノート。</h2>
+    <p>もしものときに備えて、家族への連絡先・メッセージ・口座や積立などの資産情報をまとめておけます。家族がログインするだけで、手続きに必要な情報がすべて揃います。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>手続きチェックリストで家族が迷わず動ける</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>iPhone・iPadの文字サイズ設定に合わせて表示。読みやすい大きさで使えます</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>かかりつけ医・弁護士・葬儀社など緊急連絡先を登録</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>家族ごとに見せるメッセージを設定できる</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>「引き継ぎガイド」をPDFで書き出し、印刷して保管</span>
+      </div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_04_ending-211.png 211w, images/ss_04_ending-422.png 422w, images/ss_04_ending.png?v=2 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_04_ending.png?v=2" alt="終活ノート画面" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 機能5: 家族モード -->
+<section class="feature-section reverse" id="family-mode">
+  <div class="feature-text">
+    <span class="feature-label terra">👨‍👩‍👧 家族モード</span>
+    <h2>もしものとき、<br>家族がすぐ動ける。</h2>
+    <p>家族専用のパスコードでログインするだけで、オーナーが登録したサブスク・資産・メッセージを閲覧できます。編集はできないので、情報が書き換えられる心配もありません。</p>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>家族ごとに個別パスコードを設定。見せる情報も選べる</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>サブスク・資産情報を読み取り専用で表示。誤操作の心配なし</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>iPhone・iPadのロック解除パスコードをオーナーが事前に登録しておける</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>手続き完了チェックで、家族が何を対応済みか把握できる</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>宛先ごとの引き継ぎガイド（本人のパスコードだけが載る）を書き出して配布</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>共有フォルダに暗号化ファイル（.enc）とガイドを保存し、家族が新端末で復活カギから復元</span>
+      </div>
+      <div class="feature-point">
+        <div class="feature-point-dot" style="background: var(--terra);"></div>
+        <span>年に1回の「引き継ぎの点検」で、家族がデータを受け取れる状態かを確かめられる</span>
+      </div>
+    </div>
+    <a class="btn-secondary" href="guide.html#handover" style="margin-top:20px; display:inline-block; font-size:14px; padding:10px 20px;">引き継ぎの設定方法を見る →</a>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <img srcset="images/ss_checklist-211.png 211w, images/ss_checklist-422.png 422w, images/ss_checklist.png?v=2 750w" sizes="(max-width: 620px) 186px, 211px" width="750" height="1630" src="images/ss_checklist.png?v=2" alt="家族モード・手続きチェックリスト画面" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- セキュリティバナー -->
+<section class="security" id="security">
+  <div class="security-inner">
+    <h2>記録は、端末の中に。</h2>
+    <p>登録した記録は、お使いの端末内にAES-256で暗号化して保存されます。開発者のサーバーはなく、開発者もデータを見ることはできません。バックアップは暗号化したファイルとして iCloud Drive などに保存されます。「端末どうしの同期」をオンにしたときは、記録があなたの iCloud の、あなただけが読める場所に、Apple の仕組みで暗号化して置かれます。<br><span class="note-inline">※ サービスのロゴの取得などで通信します。<a href="security.html#gate5">外に出る通信の全部</a></span></p>
+    <div class="security-badges">
+      <div class="security-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        AES-256暗号化
+      </div>
+      <div class="security-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Face ID / Touch ID
+      </div>
+      <div class="security-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/></svg>
+        記録を開発者に送らない
+      </div>
+      <div class="security-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        広告・解析なし
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <svg width="64" height="64" viewBox="0 0 1024 1024" style="border-radius:14px; margin-bottom:20px; display:block; margin-left:auto; margin-right:auto;">
+    <rect x="0" y="0" width="1024" height="1024" rx="224" fill="#ffffff"/>
+    <circle cx="512" cy="512" r="460" fill="#F2EDE3"/>
+    <path d="M307 85 L307 750 L512 622 L717 750 L717 85 Z" fill="#3B5FCC"/>
+    <path d="M307 85 L409 85 L409 697 L358 724 L307 750 Z" fill="#ffffff" opacity="0.09"/>
+    <path d="M392 443 L476 537 L640 322" fill="none" stroke="#ffffff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="717" cy="757" r="180" fill="#ffffff"/>
+    <circle cx="717" cy="757" r="162" fill="#D9623A"/>
+    <text x="717" y="818" text-anchor="middle" font-size="150" font-weight="500" fill="#ffffff" font-family="-apple-system, sans-serif">¥</text>
+  </svg>
+  <h2>サブスクを管理して、<br>大切なものを残そう。</h2>
+  <p>iOS 17以上 · iPhone・iPad対応 · <strong>¥3,480</strong> 買い切り · 開発者のサーバーなし · 無料で試せます</p>
+  <a class="store-badge" href="https://apps.apple.com/jp/app/id6786194974"><img src="/img/badge-app-store-en-black.svg" width="132" height="44" lang="en" alt="Download on the App Store"></a>
+</section>
+
+<!-- フッター -->
+<footer>
+  <nav>
+      <a href="/keepy/">アプリ紹介</a>
+      <a href="start.html">使い始める</a>
+      <a href="manual.html">設定する</a>
+      <a href="family.html">ご家族の方へ</a>
+      <a href="security.html">安全のしくみ</a>
+      <a href="support.html">サポート</a>
+      <a href="features.html">機能を見る</a>
+      <a href="guide.html">引き継ぎガイド</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+  <p class="home"><a href="/">トップページ</a></p>
+  <p class="credit"><a href="https://logo.dev">Logos provided by Logo.dev</a></p>
+  <p>© 2026 Keepy</p>
+</footer>
+
+  <script src="keepy.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c902b89275e499ea16642116c59d530"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

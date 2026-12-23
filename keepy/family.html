@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご家族の方へ — Keepy</title>
+  <link rel="canonical" href="https://keepy.jp/keepy/family.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <meta name="description" content="もしものときに、ご家族が、iPhone や暗号化ファイルから Keepy の記録を見たり、サブスクの支払いを止めたりするための案内。">
+  <meta property="og:title" content="ご家族の方へ — Keepy">
+  <meta property="og:description" content="もしものときに、ご家族が、iPhone や暗号化ファイルから Keepy の記録を見たり、サブスクの支払いを止めたりするための案内。">
+  <meta property="og:url" content="https://keepy.jp/keepy/family.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Keepy">
+  <meta property="og:image" content="https://keepy.jp/img/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 本文書体 BIZ UDPGothic（自前ホスティング・外部CDNを踏まない）。keepy.css より先に読む -->
+  <link rel="stylesheet" href="/fonts/bizudpgothic.css?v=1">
+  <link rel="stylesheet" href="keepy.css?v=7">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+
+    /* ── ヒーロー ── */
+    .hero { max-width: 760px; margin: 0 auto; padding: 72px 24px 40px; text-align: center; }
+    .hero-label {
+      display: inline-block; background: var(--indigo-lt); color: var(--indigo);
+      font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 100px;
+      margin-bottom: 20px; letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 40px); font-weight: 500; letter-spacing: -1px;
+      line-height: 1.25; margin-bottom: 16px; color: var(--text);
+    }
+    .hero h1 em { font-style: normal; color: var(--indigo); }
+    .hero-sub { font-size: 16px; color: var(--text2); max-width: 520px; margin: 0 auto; }
+
+    /* ── 目次 ── */
+    .toc { max-width: 760px; margin: 0 auto; padding: 0 24px 40px; }
+    .toc-group { margin-bottom: 18px; }
+    .toc-group-label {
+      font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    .toc-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toc-links a {
+      background: var(--white); border: 0.5px solid var(--border); border-radius: 100px;
+      font-size: 13px; color: var(--text); text-decoration: none; padding: 7px 16px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .toc-links a:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    /* ── 本文コンテナ ── */
+    .guide { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
+
+    /* ── グループ見出し ── */
+    .group-head {
+      font-size: 13px; font-weight: 600; color: var(--indigo); letter-spacing: 0.8px;
+      border-top: 0.5px solid var(--border); padding-top: 36px; margin-bottom: 24px;
+    }
+
+    /* ── セクション ── */
+    .guide-section { margin-bottom: 48px; scroll-margin-top: 72px; }
+    .guide-section > h2 {
+      font-size: clamp(19px, 3vw, 24px); font-weight: 500; letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+    .guide-section > .lead { font-size: 14.5px; color: var(--text2); margin-bottom: 20px; }
+    .guide-section p.body-text { font-size: 14.5px; margin-bottom: 12px; }
+
+    /* ── 番号付きステップ ── */
+    .steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .step {
+      background: var(--white); border: 0.5px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--indigo-lt);
+      color: var(--indigo); font-size: 13px; font-weight: 600; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-body h3 { font-size: 14.5px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .step-body p { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
+    .topic-card {
+      position: relative; border-radius: 18px; padding: 20px;
+      display: flex; gap: 22px; align-items: center; margin-bottom: 14px;
+    }
+    .topic-card.flip { flex-direction: row-reverse; }
+    .topic-card.tint-indigo { background: var(--indigo-lt); }
+    .topic-card.tint-terra  { background: var(--terra-lt); }
+    .topic-card .steps { flex: 1; margin-bottom: 0; }
+    @media (max-width: 620px) {
+      .topic-card, .topic-card.flip { flex-direction: column; padding: 16px; }
+    }
+
+    /* ── 補足カード・注意 ── */
+    .note {
+      background: var(--indigo-lt); border-radius: 12px; padding: 14px 18px;
+      font-size: 13.5px; color: var(--text); margin-bottom: 16px; line-height: 1.65;
+    }
+    .note strong { color: var(--indigo); }
+    .caution {
+      background: var(--terra-lt); border: 0.5px solid #F0C8B8; border-radius: 12px;
+      padding: 14px 18px; font-size: 13.5px; color: #A64B2C; margin-bottom: 16px; line-height: 1.65;
+    }
+    .caution strong { color: var(--terra); }
+
+    /* ── 通知一覧テーブル ── */
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; background: var(--white); border-radius: 12px; overflow: hidden; }
+    th, td { border-bottom: 0.5px solid var(--border); padding: 10px 14px; font-size: 13px; text-align: left; vertical-align: top; }
+    th { background: var(--bg2); font-weight: 600; color: var(--text); white-space: nowrap; }
+    td:first-child { white-space: nowrap; font-weight: 500; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── リンク ── */
+    a.inline { color: var(--indigo); }
+
+
+      .ph { display: inline-block; }
+  </style>
+</head>
+<body class="has-nav">
+
+<!-- ヘッダー -->
+  <nav class="nav-island" aria-label="メイン">
+    <a class="nav-brand" href="/keepy/">
+      <svg width="26" height="26" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0" y="0" width="1024" height="1024" rx="224" fill="#ffffff"/>
+        <circle cx="512" cy="512" r="460" fill="#F2EDE3"/>
+        <path d="M307 85 L307 750 L512 622 L717 750 L717 85 Z" fill="#3B5FCC"/>
+        <path d="M392 443 L476 537 L640 322" fill="none" stroke="#ffffff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="717" cy="757" r="180" fill="#ffffff"/>
+        <circle cx="717" cy="757" r="162" fill="#D9623A"/>
+        <text x="717" y="818" text-anchor="middle" font-size="150" font-weight="500" fill="#ffffff" font-family="-apple-system, sans-serif">¥</text>
+      </svg>
+      <span>Keepy</span>
+    </a>
+    <div class="nav-links">
+      <a class="page" href="/keepy/">アプリ紹介</a>
+      <a class="page" href="start.html">使い始める</a>
+      <a class="page" href="manual.html">設定する</a>
+      <a class="page current" href="family.html">ご家族の方へ</a>
+      <a class="page" href="security.html">安全のしくみ</a>
+      <a class="page" href="support.html">サポート</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- モバイル用フルスクリーンメニュー -->
+  <div class="menu-veil" id="menuVeil">
+    <a href="/keepy/">アプリ紹介</a>
+    <a href="start.html">使い始める</a>
+    <a href="manual.html">設定する</a>
+    <a href="family.html" class="current">ご家族の方へ</a>
+    <a href="security.html">安全のしくみ</a>
+    <a href="support.html">サポート</a>
+  </div>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <span class="hero-label">ご家族の方へ</span>
+  <h1>ご家族の方へ</h1>
+  <p class="hero-sub"><span class="ph">ご本人が Keepy に残した記録を、</span><span class="ph">ご家族が見るための案内です。</span><br><span class="ph">あわてなくて大丈夫です。</span><span class="ph">まず、手元に何があるかだけ、</span><span class="ph">確かめてください。</span></p>
+</section>
+
+<div class="guide">
+
+  <section class="guide-section" id="first-note">
+    <div class="note"><strong>Keepy そのものの支払いは、止める必要がありません。</strong>Keepy は、無料で始められ、一度だけの買い切りで全部使えるアプリです。月額や追加の課金はありません。サブスクや支払いを止めたい方は、<a class="inline" href="#stop-payments">こちら</a>をご覧ください。</div>
+  </section>
+
+  <section class="guide-section" id="check">
+    <h2>まず、手元にあるものを確かめてください</h2>
+    <div class="note">
+      ・ご本人の iPhone（iPad も同じです）。Keepy が入っているか。<br>
+      ・共有フォルダ、メール、書類の中の、<strong>引き継ぎガイド（PDF）</strong>（ご本人が書き出した手順書）や、<strong>暗号化ファイル（.enc）</strong>（Keepy の記録のコピー）。<br>
+      ・<strong>家族用パスコード</strong>（ご家族ごとに決められた 4 桁の数字）。<br>
+      ・<strong>復活カギ</strong>（バックアップを開く、英単語 8 つの合言葉）。
+    </div>
+    <p class="body-text">どれも見つからなくても、大丈夫です。見つからないときの案内も、このあとに用意しています。</p>
+    
+  </section>
+
+  <section class="guide-section" id="choose">
+    <h2>いまの状況を選んでください</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3><a class="inline" href="family-phone.html">ご本人の iPhone が、手元にある</a></h3>
+          <p>Keepy が入った iPhone を見つけた。Keepy を開きたい。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3><a class="inline" href="family-file.html">暗号化ファイル（.enc）を受け取った</a></h3>
+          <p>共有フォルダや、メールなどで、Keepy のバックアップのファイルを受け取った。ご自身の iPhone で見たい。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3><a class="inline" href="#stop-payments">サブスクや支払いを止めたい</a></h3>
+          <p>毎月の支払いを、止める手続きをしたい。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3><a class="inline" href="family-lost.html">何があるのか、よく分からない・何も見つからない</a></h3>
+          <p>パスコードや復活カギ、ファイルが見つからない。何ができて、何ができないかを知りたい。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-section" id="words">
+    <h2>このページに出てくる言葉</h2>
+    <div class="note">
+      <strong>Keepy</strong>　サブスクの契約や、口座・カード・大切なものの記録をまとめて、ご家族に残せるアプリです。<br>
+      <strong>ご本人</strong>　Keepy に記録を残した方のことです。Keepy の画面では「オーナー」と表示されます。<br>
+      <strong>家族用パスコード</strong>　ご本人が、ご家族ごとに決めた、4 桁の数字です。Keepy を家族として開くときに使います。<br>
+      <strong>復活カギ</strong>　バックアップのファイルを開くための、英単語 8 つの合言葉です。<br>
+      <strong>暗号化ファイル（.enc）</strong>　ご本人が書き出した、Keepy の記録のコピーです。名前の終わりが「.enc」で、中身には鍵がかかっていて、復活カギが無いと開けません。<br>
+      <strong>引き継ぎガイド</strong>　ご本人が、ご家族のために書き出した手順書（PDF）です。共有フォルダに、暗号化ファイルと一緒に入っていることがあります。
+    </div>
+  </section>
+
+  <section class="guide-section" id="stop-payments">
+    <h2>サブスクや支払いを止めたいとき</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Keepy の記録で、払っているサービスを確かめる</h3>
+          <p>Keepy には、ご本人が登録した、サブスクの名前・金額・支払い日が入っています。ご家族が見られる範囲は、ご本人が決めています。「サブスクを閲覧できる」の設定が無いと、サブスクの一覧は見られません。<a class="inline" href="family-phone.html">iPhone が手元にあるとき</a>や、<a class="inline" href="family-file.html">暗号化ファイルを受け取ったとき</a>の手順で、家族として開きます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>解約は、それぞれのサービスで行う</h3>
+          <p>Keepy は、解約の手続きそのものはできません。Apple・Google・携帯会社・各社の会員ページなど、そのサービスの窓口で行います。Keepy の、解約ページへ進む仕組みの説明は、こちらにあります：<a class="inline" href="manual-cancel.html">解約の記録と再開</a></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>手続きが済んだことの印を付ける</h3>
+          <p>ご家族として開いたときは、サブスクや、カード・口座・契約などの詳細で「手続き完了としてマーク」を押すと、解約などの手続きが済んだことの印を付けられます。どこまで進めたかの目印になります。印を付けられるのは、ご本人が、そのご家族に見せる設定にしていた記録だけです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-section" id="please-not">
+    <h2>お願い：次の 2 つは、しないでください</h2>
+    <div class="caution">
+      <strong>Keepy を削除しないでください。</strong>iPhone の中のデータが消えて、戻せなくなることがあります。<br>
+      <strong>設定の「この端末のデータを初期化」を押さないでください。</strong>その iPhone の Keepy の記録が消えます。
+    </div>
+    <p class="body-text">もう 1 つ、新しい iPhone で Keepy を入れて最初に出る画面では、「新しくはじめる」ではなく、「バックアップから復元する」を選んでください。「新しくはじめる」を押すと、空の新しいアカウントができて、遠回りになります。</p>
+  </section>
+
+  <section class="guide-section" id="limits">
+    <h2>できること、できないこと</h2>
+    <p class="body-text"><strong>できること</strong>　iPhone のロックが開けば、家族用パスコードで、Keepy を家族として開けます。暗号化ファイルと復活カギの両方があれば、別の iPhone に、記録を戻せます。</p>
+    <div class="caution">
+      <strong>できないこと</strong>　復活カギが無い暗号化ファイルは、誰にも開けません。開発者にも開けません。Keepy は、記録を開発者のサーバーに置かない作りです。記録は、ご本人の iPhone と、ご本人が書き出した暗号化ファイル（iCloud Drive や共有フォルダなど）にあります。ご本人が「端末どうしの同期」をオンにしていたときは、ご本人の iCloud の、ご本人だけが読める場所にも置かれます。どれも開発者のところには無いため、開発者も、記録や復活カギを取り出せません。
+    </div>
+    <p class="body-text">見つからないときの案内は、<a class="inline" href="family-lost.html">見つからない・分からない</a>のページにあります。</p>
+  </section>
+<section class="guide-section" id="help"><p class="body-text">困ったときは、いつでも<a class="inline" href="support.html">サポート</a>へお問い合わせください。</p></section>
+</div>
+
+<!-- フッター -->
+<footer>
+    <div class="footer-cta">
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6786194974"><img src="/img/badge-app-store-en-black.svg" width="132" height="44" lang="en" alt="Download on the App Store"></a>
+    </div>
+  <nav>
+      <a href="/keepy/">アプリ紹介</a>
+      <a href="start.html">使い始める</a>
+      <a href="manual.html">設定する</a>
+      <a href="family.html" class="current">ご家族の方へ</a>
+      <a href="security.html">安全のしくみ</a>
+      <a href="support.html">サポート</a>
+      <a href="features.html">機能を見る</a>
+      <a href="guide.html">引き継ぎガイド</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+  <p class="home"><a href="/">トップページ</a></p>
+  <p class="credit"><a href="https://logo.dev">Logos provided by Logo.dev</a></p>
+  <p>© 2026 Keepy</p>
+</footer>
+
+  <script src="keepy.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c902b89275e499ea16642116c59d530"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

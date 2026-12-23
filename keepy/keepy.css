@@ -72,9 +72,11 @@ h1, h2, h3 { text-wrap: balance; }
 /* キーボード操作の可視化（アクセシビリティ要件） */
 :focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
 
-/* App Store バッジは href="#" の間だけ無効。
-   リリース時にバッジの href を実 URL へ差し替えると自動で解除される。 */
-a[data-appstore][href="#"] { opacity: 0.55; cursor: default; pointer-events: none; }
+/* Apple 公式の App Store バッジ（英語版・全ページ共通の 1 枚＝/img/badge-app-store-en-black.svg）。
+   Apple の決まり＝高さ 40px 以上・まわりに高さの 1/4（11px）以上の余白・変形／動き／影／色替えをしない。
+   .rise（浮き上がる登場）の中に入れない。 */
+.store-badge { display: inline-block; line-height: 0; }
+.store-badge img { display: block; width: 132px; height: 44px; }
 
 /* 画像は常に縦横比を保つ（2026-08-05 追加）。
  * width/height 属性（レイアウトのガタつき防止用）を付けた画像に対し、ページ側の CSS が
@@ -145,7 +147,7 @@ img { height: auto; }
 }
 .nav-links a.current:hover { color: var(--indigo-deep); background: var(--indigo-tint); }
 
-/* ハンバーガー（768px以下でのみ出る） */
+/* ハンバーガー（800px以下でのみ出る） */
 .nav-burger {
   display: none;
   width: 38px;
@@ -226,7 +228,7 @@ body.menu-open .menu-veil a:nth-child(5) { transition-delay: 0.32s; }
 body.menu-open .menu-veil a:nth-child(6) { transition-delay: 0.38s; }
 body.menu-open .menu-veil a:nth-child(7) { transition-delay: 0.44s; }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
   .nav-island { top: 14px; padding: 7px 7px 7px 16px; }
   .nav-links { display: none; }
   .nav-burger { display: block; }
@@ -237,7 +239,7 @@ body.menu-open .menu-veil a:nth-child(7) { transition-delay: 0.44s; }
       この余白を外すと本文がナビの下に潜る。
    下位ページは <body class="has-nav">。トップは hero 側で大きく取るので付けない。 */
 body.has-nav { padding-top: 88px; }
-@media (max-width: 768px) { body.has-nav { padding-top: 72px; } }
+@media (max-width: 800px) { body.has-nav { padding-top: 72px; } }
 
 /* ================================================================
    フッター（全ページ共通）
@@ -252,26 +254,8 @@ footer {
    ⚠️ ヘッダーから「App Store 準備中」を外したため、マニュアル・サポート・
       プライバシー・特商法の4ページは、ここが唯一のアプリへの導線になる。
       消すときは代わりの導線を用意すること。
-   公開前は上の a[data-appstore][href="#"] のルールで自動的に無効化される。 */
+ */
 .footer-cta { margin-bottom: 32px; }
-.footer-dl {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--indigo);
-  padding: 11px 24px;
-  border-radius: 999px;
-  text-decoration: none;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.2),
-    0 14px 30px -16px rgba(36, 64, 143, 0.6);
-  transition: transform 0.6s var(--ease-lux);
-}
-.footer-dl:hover { transform: translateY(-2px); }
-.footer-dl:active { transform: scale(0.98); }
 
 footer nav {
   display: flex;
@@ -288,6 +272,9 @@ footer nav a {
 }
 footer nav a:hover, footer nav a.current { color: var(--indigo); }
 footer p { font-size: 12px; color: var(--muted); }
+/* 事業者のトップへ戻る道（メニューの「アプリ紹介」は /keepy/ を指す） */
+footer p.home { margin-bottom: 14px; }
+footer p.home a { text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--ink-soft); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 footer p.credit { margin-bottom: 8px; }
 footer p.credit a { color: var(--muted); text-decoration: none; transition: color 0.5s var(--ease-lux); }
 /* ⚠️ Logo.dev 無料プランの帰属表示（商用利用で必須）。

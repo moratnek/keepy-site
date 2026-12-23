@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プライバシーポリシー — Keepy</title>
+  <link rel="canonical" href="https://keepy.jp/keepy/privacy.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <meta name="description" content="Keepyのプライバシーポリシー。">
+  <meta property="og:title" content="プライバシーポリシー — Keepy">
+  <meta property="og:description" content="Keepyのプライバシーポリシー。">
+  <meta property="og:url" content="https://keepy.jp/keepy/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Keepy">
+  <meta property="og:image" content="https://keepy.jp/img/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 本文書体 BIZ UDPGothic（自前ホスティング・外部CDNを踏まない）。keepy.css より先に読む -->
+  <link rel="stylesheet" href="/fonts/bizudpgothic.css?v=1">
+  <link rel="stylesheet" href="keepy.css?v=7">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+    /* コンテンツ */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .page-title {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+    .updated {
+      font-size: 13px;
+      color: #6E6A62;
+      margin-bottom: 32px;
+    }
+
+    /* 強調バナー */
+    .highlight {
+      background: #EEF3FF;
+      border-left: 3px solid #3B5FCC;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin-bottom: 40px;
+      font-size: 14px;
+      color: #1A3A8C;
+      line-height: 1.7;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 36px 0 10px;
+      padding-bottom: 10px;
+      border-bottom: 0.5px solid #E8E4DC;
+    }
+    p { font-size: 14px; color: var(--ink); margin-bottom: 12px; }
+    ul { font-size: 14px; color: var(--ink); padding-left: 20px; margin-bottom: 12px; }
+    ul li { margin-bottom: 6px; }
+    a { color: #3B5FCC; text-decoration: none; }
+
+    .contact-box {
+      background: #F2EDE3;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 12px;
+      font-size: 14px;
+      border: 0.5px solid #E8E4DC;
+    }
+
+  </style>
+</head>
+<body class="has-nav">
+
+  <nav class="nav-island" aria-label="メイン">
+    <a class="nav-brand" href="/keepy/">
+      <svg width="26" height="26" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0" y="0" width="1024" height="1024" rx="224" fill="#ffffff"/>
+        <circle cx="512" cy="512" r="460" fill="#F2EDE3"/>
+        <path d="M307 85 L307 750 L512 622 L717 750 L717 85 Z" fill="#3B5FCC"/>
+        <path d="M392 443 L476 537 L640 322" fill="none" stroke="#ffffff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="717" cy="757" r="180" fill="#ffffff"/>
+        <circle cx="717" cy="757" r="162" fill="#D9623A"/>
+        <text x="717" y="818" text-anchor="middle" font-size="150" font-weight="500" fill="#ffffff" font-family="-apple-system, sans-serif">¥</text>
+      </svg>
+      <span>Keepy</span>
+    </a>
+    <div class="nav-links">
+      <a class="page" href="/keepy/">アプリ紹介</a>
+      <a class="page" href="start.html">使い始める</a>
+      <a class="page" href="manual.html">設定する</a>
+      <a class="page" href="family.html">ご家族の方へ</a>
+      <a class="page" href="security.html">安全のしくみ</a>
+      <a class="page" href="support.html">サポート</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- モバイル用フルスクリーンメニュー -->
+  <div class="menu-veil" id="menuVeil">
+    <a href="/keepy/">アプリ紹介</a>
+    <a href="start.html">使い始める</a>
+    <a href="manual.html">設定する</a>
+    <a href="family.html">ご家族の方へ</a>
+    <a href="security.html">安全のしくみ</a>
+    <a href="support.html">サポート</a>
+  </div>
+
+  <div class="container">
+    <h1 class="page-title">プライバシーポリシー</h1>
+    <p class="updated">最終更新日: 2026年12月14日</p>
+
+    <div class="highlight">
+      Keepyは、お客様が登録した内容を端末の中に暗号化して保存します。<br>
+      開発者が運用するサーバーはなく、登録した内容を開発者に送ることはありません。<br>
+      <span class="note-inline">※ サービスのロゴの取得、App Store での購入の確認、暗号化したバックアップの保存、「端末どうしの同期」（オンにした場合だけ。お客様の iCloud とだけやりとりします）など、通信が起きる場面は<a href="#external">第3項</a>と<a href="security.html#gate5">安全のしくみ</a>に書いています。</span>
+    </div>
+
+    <h2>1. 収集する情報</h2>
+    <p>Keepyは以下の情報をお客様の端末の中に保存します（バックアップを作った場合は、暗号化したバックアップファイルにも含まれます。「端末どうしの同期」をオンにした場合は、お客様の iCloud の、お客様だけが読める場所にも置かれます。第2項をご覧ください）。</p>
+    <ul>
+      <li>サブスクリプション・定期契約の情報</li>
+      <li>クレジットカード・金融資産の情報</li>
+      <li>重要書類・モノの保管情報</li>
+      <li>家族へのメッセージ・緊急連絡先情報</li>
+      <li>家族アカウントのパスコード（暗号化したデータベースの中に保存）</li>
+      <li>iPhone・iPad のロック解除パスコード（登録した場合のみ。キーチェーンに保存し、暗号化したバックアップにも含まれます）</li>
+    </ul>
+    <p>開発者は、これらの情報を閲覧・取得できません。</p>
+
+    <h2>2. データの保存場所</h2>
+    <p>登録した内容は、お客様の端末内にAES-256で暗号化して保存されます。暗号化キーはiOSのキーチェーンで管理されます。キーがそのままの形で端末の外に出ることはなく、バックアップファイルには復活カギで暗号化した形で含まれます。なお、ホーム画面のウィジェットに表示するための要約（これからの支払いのサービス名・金額・日付、カード名と引き落とし予定額など）は、ウィジェットが読めるよう暗号化せずに端末内に保存されます。</p>
+    <p>バックアップは、暗号化されたファイル（.enc）として保存されます。復活カギが発行されたあと（はじめてバックアップを作ったとき、または復元したとき）は、内容が変わったときに iCloud Drive へ自動で保存されます（iCloud Drive が使える場合。設定で止められます）。お客様が選んだ場所へ書き出すこともできます。このファイルは、復活カギ（英単語8語）がなければ内容を読めません。</p>
+    <p>「端末どうしの同期」（初めはオフです）をオンにした場合は、登録した内容と設定、復活カギ、家族用のパスコード、登録した iPhone・iPad のロック解除パスコードが、Apple の仕組みで暗号化されて、お客様の iCloud の、お客様だけが読める場所に置かれます。同じ Apple アカウントで iCloud にサインインしていて、同期をオンにした、お客様ご自身の iPhone・iPad などで、内容が自動で同じになります。開発者のサーバーは使いません。外観・自動ロック・Face ID の設定は端末ごとで、iCloud には置きません。同期をオフにするときは、iCloud に置いた内容を残すか消すかを選べます（最初は「残す」が選ばれています）。アプリを削除しても、iCloud に置いた内容は残ります。</p>
+<p>共有フォルダを設定した場合は、同じフォルダに引き継ぎガイド（PDF）も書き出されます。ガイドはご家族が読むための書類なので暗号化していません。家族用パスコード、既定では復活カギ、サービスへのメモなど、ご家族が手続きに使う情報が載ります。</p>
+
+    <h2 id="external">3. 外部サービスの利用</h2>
+    <p>サービスのロゴを表示するため、以下の外部サービスからロゴ画像を取得することがあります。送信されるのは<strong>サービスのドメイン名（例: netflix.com）またはサービス名（カード・金融機関の名前を含みます）のみ</strong>で、金額・契約日・メモ・氏名などの登録情報は送信されません。取得した画像は端末内にキャッシュされます。</p>
+    <ul>
+      <li>
+        <strong>Logo.dev</strong>（サービスロゴの取得）：サービスのドメイン名を送信して画像を取得します。<br>
+        <a href="https://logo.dev/privacy" target="_blank" rel="noopener">Logo.dev プライバシーポリシー</a>
+      </li>
+      <li style="margin-top: 8px;">
+        <strong>Apple（iTunes Search）</strong>：アプリ系サービスのアイコンを、サービス名または App Store の ID で検索して取得します。
+      </li>
+      <li style="margin-top: 8px;">
+        <strong>サービス自身のウェブサイト</strong>：そのサイトのアイコン（apple-touch-icon）を取得します。
+      </li>
+      <li style="margin-top: 8px;">
+        <strong>Google（Favicon）</strong>：お客様がご自身で「ロゴを取得」を操作されたときにかぎり、候補を集めるためドメイン名を送信します。自動では使用しません。<br>
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a>
+      </li>
+    </ul>
+    <p>このほか、購入の確認、解約の手続き先を開くとき、バックアップの保存、「端末どうしの同期」（オンにした場合だけ）、共有シートで渡すとき、お問い合わせのメール、リンクを開くときなどに外部とやりとりします。<strong>外に出る場面と送る内容は、<a href="security.html#gate5">安全のしくみ 第5項</a>にすべて書いています。</strong>お支払いはAppleが扱い、Keepyがカード情報を受け取ることはありません。そこに書いた場面のほかに、Keepyがお客様の登録内容を外部へ送信することはありません。</p>
+
+    <h2>4. 解析・広告</h2>
+    <p>Keepyはアクセス解析・行動追跡・広告配信を一切行いません。</p>
+
+    <h2>5. お子様のプライバシー</h2>
+    <p>Keepyは13歳未満のお子様を対象としておらず、意図的に13歳未満の個人情報を収集することはありません。</p>
+
+    <h2>6. プライバシーポリシーの変更</h2>
+    <p>本ポリシーを変更する場合は、このページに新しいポリシーを掲載します。重要な変更がある場合は、アプリのアップデートにてお知らせします。</p>
+
+    <h2>7. お問い合わせ</h2>
+    <p>プライバシーに関するご質問は以下からお問い合わせください。</p>
+    <div class="contact-box">
+      メールアドレス: <a href="mailto:info@keepy.jp">info@keepy.jp</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-cta">
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6786194974"><img src="/img/badge-app-store-en-black.svg" width="132" height="44" lang="en" alt="Download on the App Store"></a>
+    </div>
+    <nav>
+      <a href="/keepy/">アプリ紹介</a>
+      <a href="start.html">使い始める</a>
+      <a href="manual.html">設定する</a>
+      <a href="family.html">ご家族の方へ</a>
+      <a href="security.html">安全のしくみ</a>
+      <a href="support.html">サポート</a>
+      <a href="features.html">機能を見る</a>
+      <a href="guide.html">引き継ぎガイド</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <p class="home"><a href="/">トップページ</a></p>
+    <p class="credit"><a href="https://logo.dev">Logos provided by Logo.dev</a></p>
+    <p>© 2026 Keepy</p>
+  </footer>
+
+  <script src="keepy.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c902b89275e499ea16642116c59d530"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

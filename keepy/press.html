@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アプリ「Keepy」のプレス資料 — Keepy</title>
+  <link rel="canonical" href="https://keepy.jp/keepy/press.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <meta name="description" content="Keepyのプレスキット。プレスリリース全文、スクリーンショット10点（1320×2868）、アプリアイコン、事業者情報をまとめています。">
+  <meta property="og:title" content="アプリ「Keepy」のプレス資料 — Keepy">
+  <meta property="og:description" content="Keepyのプレスキット。プレスリリース全文、スクリーンショット10点（1320×2868）、アプリアイコン、事業者情報をまとめています。">
+  <meta property="og:url" content="https://keepy.jp/keepy/press.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Keepy">
+  <meta property="og:image" content="https://keepy.jp/img/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/fonts/bizudpgothic.css?v=1">
+  <link rel="stylesheet" href="keepy.css?v=7">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .hero { max-width: 760px; margin: 0 auto; padding: 64px 24px 0; text-align: center; }
+    .hero-label {
+      display: inline-block; background: #EEF3FF; color: #3B5FCC;
+      font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 100px;
+      margin-bottom: 20px; letter-spacing: 0.3px;
+    }
+    .hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 500; letter-spacing: -1px; line-height: 1.25; margin-bottom: 16px; color: var(--ink); }
+    .hero h1 em { font-style: normal; color: #3B5FCC; }
+    .hero-sub { font-size: 16px; color: #6E6A62; max-width: 560px; margin: 0 auto; }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 28px 24px 80px; }
+
+    h2 {
+      font-size: 15px; font-weight: 500; color: var(--ink);
+      margin: 48px 0 14px; padding-bottom: 10px;
+      border-bottom: 0.5px solid #E8E4DC;
+    }
+    p { font-size: 14px; color: var(--ink); margin-bottom: 12px; line-height: 1.9; }
+    .note { font-size: 13px; color: #6E6A62; line-height: 1.85; }
+
+    /* 一括ダウンロード */
+    .kit {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      background: var(--cream-deep); border-radius: 14px;
+      padding: 20px 22px; margin: 8px 0 4px;
+    }
+    .kit-main { flex: 1 1 260px; }
+    .kit-main strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .kit-main span { font-size: 13px; color: #6E6A62; }
+    .kit a.dl {
+      display: inline-block; background: var(--indigo); color: #fff;
+      font-size: 14px; font-weight: 500; text-decoration: none;
+      padding: 11px 22px; border-radius: 100px; white-space: nowrap;
+    }
+
+    /* スクリーンショット */
+    .shots {
+      display: grid; gap: 26px 20px; margin-top: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+    .shots figure { margin: 0; }
+    .shots img {
+      width: 100%; height: auto; display: block;
+      border-radius: 12px; border: 0.5px solid var(--hairline);
+      background: var(--cream-deep);
+    }
+    .shots figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+    .shots figcaption b { display: block; font-weight: 500; color: var(--ink); }
+    .shots figcaption span { color: #6E6A62; font-size: 12px; }
+    .shots figcaption a { font-size: 12px; color: var(--indigo); text-decoration: none; }
+    .shots figcaption a:hover { text-decoration: underline; }
+
+    .shot-wide { margin: 20px 0 0; max-width: 640px; }
+    .shot-wide.narrow { max-width: 320px; }
+    .shot-wide img {
+      width: 100%; height: auto; display: block;
+      border-radius: 12px; border: 0.5px solid var(--hairline);
+      background: var(--cream-deep);
+    }
+    .shot-wide figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+    .shot-wide figcaption b { display: block; font-weight: 500; color: var(--ink); }
+    .shot-wide figcaption span { color: #6E6A62; font-size: 12px; }
+    .shot-wide figcaption a { font-size: 12px; color: var(--indigo); text-decoration: none; }
+    .shot-wide figcaption a:hover { text-decoration: underline; }
+
+    /* 表 */
+    table.spec { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    table.spec th, table.spec td {
+      text-align: left; font-size: 14px; font-weight: 400;
+      padding: 11px 0; border-bottom: 0.5px solid #E8E4DC; vertical-align: top;
+    }
+    table.spec th { width: 150px; color: #6E6A62; font-weight: 400; padding-right: 16px; }
+    table.spec a { color: var(--indigo); text-decoration: none; word-break: break-all; }
+    table.spec a:hover { text-decoration: underline; }
+
+    /* プレスリリース全文 */
+    .release {
+      background: #fff; border: 0.5px solid var(--hairline);
+      border-radius: 14px; padding: 26px 26px 22px; margin-top: 8px;
+    }
+    .release .rel-date { font-size: 12px; color: #6E6A62; margin-bottom: 14px; }
+    .release h3 {
+      font-size: 18px; font-weight: 500; line-height: 1.5;
+      letter-spacing: -0.3px; margin-bottom: 18px; color: var(--ink);
+    }
+    .release h4 {
+      font-size: 14px; font-weight: 500; color: var(--indigo);
+      margin: 22px 0 8px;
+    }
+    .release p { font-size: 14px; line-height: 1.95; margin-bottom: 10px; }
+    .release ul { margin: 0 0 10px; padding-left: 1.1em; }
+    .release li { font-size: 14px; line-height: 1.9; margin-bottom: 6px; }
+
+    @media (max-width: 520px) {
+      .shots { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 14px; }
+      table.spec th { width: 108px; }
+    }
+  </style>
+</head>
+<body class="has-nav">
+
+  <nav class="nav-island" aria-label="メイン">
+    <a class="nav-brand" href="/keepy/">
+      <svg width="26" height="26" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0" y="0" width="1024" height="1024" rx="224" fill="#ffffff"/>
+        <circle cx="512" cy="512" r="460" fill="#F2EDE3"/>
+        <path d="M307 85 L307 750 L512 622 L717 750 L717 85 Z" fill="#3B5FCC"/>
+        <path d="M392 443 L476 537 L640 322" fill="none" stroke="#ffffff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="717" cy="757" r="180" fill="#ffffff"/>
+        <circle cx="717" cy="757" r="162" fill="#D9623A"/>
+        <text x="717" y="818" text-anchor="middle" font-size="150" font-weight="500" fill="#ffffff" font-family="-apple-system, sans-serif">¥</text>
+      </svg>
+      <span>Keepy</span>
+    </a>
+    <div class="nav-links">
+      <a class="page" href="/keepy/">アプリ紹介</a>
+      <a class="page" href="start.html">使い始める</a>
+      <a class="page" href="manual.html">設定する</a>
+      <a class="page" href="family.html">ご家族の方へ</a>
+      <a class="page" href="security.html">安全のしくみ</a>
+      <a class="page" href="support.html">サポート</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="menu-veil" id="menuVeil">
+    <a href="/keepy/">アプリ紹介</a>
+    <a href="start.html">使い始める</a>
+    <a href="manual.html">設定する</a>
+    <a href="family.html">ご家族の方へ</a>
+    <a href="security.html">安全のしくみ</a>
+    <a href="support.html">サポート</a>
+  </div>
+
+  <section class="hero">
+    <span class="hero-label">プレスキット</span>
+    <h1>アプリ「Keepy」の<em>プレス資料</em></h1>
+    <p class="hero-sub">Keepy の紹介に必要な素材と情報をまとめています。ご自由にお使いください。</p>
+  </section>
+
+  <div class="container">
+
+    <h2>素材の一括ダウンロード</h2>
+    <div class="kit">
+      <div class="kit-main">
+        <strong>Keepy プレスキット（ZIP・約 10.2 MB）</strong>
+        <span>iPhone の画面 10 点（1320 × 2868・PNG）＋ iPad の画面 1 点（2752 × 2064・PNG）＋ iPhone Duo の画面 3 点（内側の横 2853 × 2007・内側の縦 2007 × 2853・外側 1398 × 2034・PNG）＋ アプリアイコン（1024 × 1024・PNG）</span>
+      </div>
+      <a class="dl" href="/press/keepy_press_kit.zip" download>ダウンロード</a>
+    </div>
+    <p class="note">1 点ずつ必要な場合は、下のスクリーンショットの「原寸を開く」からどうぞ。</p>
+
+    <h2>Keepy とは</h2>
+    <p>Keepy（キーピー）は、契約中のサブスクリプションや分割払い、カード・口座・保険などの情報を一冊にまとめる iPhone・iPad アプリです。家族用のパスコードを渡すと、見るだけの画面で中を確認してもらえます（サブスクと資産は家族ごとに見せる・見せないを選べます）。もしものときに「何をどこで契約していたか」が家族に分かる状態にしておく、というのが軸です。</p>
+    <p>記録は利用者の端末の中に暗号化して保存します。開発者のサーバーはなく、登録した中身（金額・契約日・メモ・氏名・家族の連絡先）を開発者へ送信することはありません。通信が起きるのは、サービスのロゴの取得、App Store での購入の確認、暗号化したバックアップの iCloud Drive への保存（復活カギの発行後は自動）、共有フォルダへの書き出し、「端末どうしの同期」をオンにしたときの利用者本人の iCloud とのやりとり（本人だけが読める場所に、Apple の仕組みで暗号化して置きます）、共有シートやお問い合わせのメールで利用者が送るとき、利用者が押したリンクを開くときです（内訳は<a href="security.html#gate5">安全のしくみ</a>）。</p>
+
+    <h2>アプリの基本情報</h2>
+    <table class="spec">
+      <tr><th>名称</th><td>Keepy（キーピー）</td></tr>
+      <tr><th>公開日</th><td>2026年8月23日</td></tr>
+      <tr><th>iPad 対応</th><td>2026年9月23日（バージョン 2.0）</td></tr>
+      <tr><th>iPhone Duo 対応</th><td>2026年10月20日（バージョン 2.3.3）</td></tr>
+      <tr><th>端末どうしの同期</th><td>2026年12月14日（バージョン 2.5.0）</td></tr>
+      <tr><th>対応</th><td>iPhone / iOS 17.0 以上・iPad / iPadOS 17.0 以上（日本の App Store）</td></tr>
+      <tr><th>価格</th><td>無料（プレミアム機能はアプリ内課金で買い切り 3,480 円・税込）<br><span class="note">先着100名の早期割引（2,480 円）は2026年9月11日に終了しました。</span></td></tr>
+      <tr><th>App Store</th><td><a href="https://apps.apple.com/jp/app/id6786194974">https://apps.apple.com/jp/app/id6786194974</a></td></tr>
+      <tr><th>公式サイト</th><td><a href="https://keepy.jp/keepy/">https://keepy.jp/keepy/</a></td></tr>
+    </table>
+
+    <h2>スクリーンショット（iPhone）</h2>
+    <p class="note">すべて 1320 × 2868 ピクセル（PNG）。App Store 掲載中のものと同じ素材です。</p>
+    <div class="shots">
+
+      <figure>
+        <a href="/press/img/keepy_01_subscriptions.png?v=2"><img src="/press/thumb/keepy_01_subscriptions.png?v=2" alt="サブスクの一覧画面。今月払う額と、これから1年で払う額、まもなく支払うサブスクが並んでいる" loading="lazy"></a>
+        <figcaption><b>サブスクを、一冊に。</b><span>毎月の支払いを、ひと目で把握</span><br><a href="/press/img/keepy_01_subscriptions.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_02_report.png?v=2"><img src="/press/thumb/keepy_02_report.png?v=2" alt="レポート画面。支出の推移グラフと、見直し候補のサービスが表示されている" loading="lazy"></a>
+        <figcaption><b>ムダを、見直し候補に。</b><span>解約したら年いくら節約かも提示</span><br><a href="/press/img/keepy_02_report.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_03_monthly_summary.png?v=2"><img src="/press/thumb/keepy_03_monthly_summary.png?v=2" alt="月次まとめ画面。支払い合計とカテゴリ内訳、見直しのヒントが並んでいる" loading="lazy"></a>
+        <figcaption><b>毎月1日、まとめが届く。</b><span>増減の理由から、見直しのヒントまで</span><br><a href="/press/img/keepy_03_monthly_summary.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_04_widgets.png?v=2"><img src="/press/thumb/keepy_04_widgets.png?v=2" alt="iPhone のホーム画面に置いた Keepy のウィジェット（中・大）。今月の合計と次の支払い、カードの引き落としとこれからの支払いが表示されている" loading="lazy"></a>
+        <figcaption><b>ホーム画面で、見張れる。</b><span>今月の進捗と、カードの引き落とし</span><br><a href="/press/img/keepy_04_widgets.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_05_cancel.png?v=2"><img src="/press/thumb/keepy_05_cancel.png?v=2" alt="サブスクの詳細画面。次に料金がかかる日、決済方法、支払い履歴と解約手続きへの導線" loading="lazy"></a>
+        <figcaption><b>解約まで、迷わない。</b><span>解約手続きのページへ直行</span><br><a href="/press/img/keepy_05_cancel.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_06_notification.png?v=2"><img src="/press/thumb/keepy_06_notification.png?v=2" alt="ロック画面に届いた通知。更新までの日数と引き落とし予定額を知らせている" loading="lazy"></a>
+        <figcaption><b>更新の前に、ひと言。</b><span>「まだ使っていますか？」と聞いてくれる</span><br><a href="/press/img/keepy_06_notification.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_07_assets.png?v=2"><img src="/press/thumb/keepy_07_assets.png?v=2" alt="資産管理画面。登録したクレジットカードが並んでいる" loading="lazy"></a>
+        <figcaption><b>カードや口座も、まとめて。</b><span>家族に残す保管場所メモにも</span><br><a href="/press/img/keepy_07_assets.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_08_contacts.png?v=2"><img src="/press/thumb/keepy_08_contacts.png?v=2" alt="終活ノートの連絡先画面。かかりつけ医や弁護士などが登録されている" loading="lazy"></a>
+        <figcaption><b>大切な連絡先を、家族に。</b><span>かかりつけ医から弁護士まで</span><br><a href="/press/img/keepy_08_contacts.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_09_family_view.png?v=2"><img src="/press/thumb/keepy_09_family_view.png?v=2" alt="家族の閲覧モード。編集できない状態でサブスクの一覧が表示されている" loading="lazy"></a>
+        <figcaption><b>もしものとき、家族が見られる。</b><span>閲覧のみ・編集はできません</span><br><a href="/press/img/keepy_09_family_view.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+      <figure>
+        <a href="/press/img/keepy_10_checklist.png?v=2"><img src="/press/thumb/keepy_10_checklist.png?v=2" alt="手続きチェックリスト。解約手続きが緊急度順に並んでいる" loading="lazy"></a>
+        <figcaption><b>手続きは、上から順に。</b><span>解約漏れを防ぐチェックリスト</span><br><a href="/press/img/keepy_10_checklist.png?v=2">原寸を開く</a></figcaption>
+      </figure>
+
+    </div>
+
+    <h2>スクリーンショット（iPad）</h2>
+    <p class="note">2752 × 2064 ピクセル（PNG）。横向きで、左のサイドバーと、一覧・詳細を左右に並べた状態です。</p>
+    <figure class="shot-wide">
+      <a href="/press/img/keepy_ipad_subscriptions.png?v=2"><img src="/press/thumb/keepy_ipad_subscriptions.png?v=2" alt="iPad の画面。左にサイドバー、中央にサブスクの一覧、右に選んだ契約の詳細が並んでいる" loading="lazy"></a>
+      <figcaption><b>大きな画面で、一覧と詳細を並べて。</b><span>幅に余裕があるときは左にサイドバー</span><br><a href="/press/img/keepy_ipad_subscriptions.png?v=2">原寸を開く</a></figcaption>
+    </figure>
+
+    <h2>スクリーンショット（iPhone Duo）</h2>
+    <p class="note">Apple のシミュレータ（iOS 27.1）で撮影したものです。実機で撮影したものではありません。</p>
+    <figure class="shot-wide">
+      <a href="/press/img/keepy_duo_inner_subscriptions.png?v=2"><img src="/press/thumb/keepy_duo_inner_subscriptions.png?v=2" alt="iPhone Duo の内側の画面（横向き）。左にサブスクの一覧、右に選んだ契約の詳細が並んでいる" loading="lazy"></a>
+      <figcaption><b>内側の画面（横向き）</b><span>2853 × 2007 ピクセル（PNG）。iPad と同じ画面で、一覧と詳細を左右に並べて表示</span><br><a href="/press/img/keepy_duo_inner_subscriptions.png?v=2">原寸を開く</a></figcaption>
+    </figure>
+    <figure class="shot-wide narrow">
+      <a href="/press/img/keepy_duo_inner_portrait_subscriptions.png?v=2"><img src="/press/thumb/keepy_duo_inner_portrait_subscriptions.png?v=2" alt="iPhone Duo の内側の画面（縦向き）。サブスクの一覧画面で、今月払う額と、これから1年で払う額、まもなく支払うサブスクが並んでいる" loading="lazy"></a>
+      <figcaption><b>内側の画面（縦向き）</b><span>2007 × 2853 ピクセル（PNG）。iPhone と同じ画面で表示</span><br><a href="/press/img/keepy_duo_inner_portrait_subscriptions.png?v=2">原寸を開く</a></figcaption>
+    </figure>
+    <figure class="shot-wide narrow">
+      <a href="/press/img/keepy_duo_outer_subscriptions.png?v=2"><img src="/press/thumb/keepy_duo_outer_subscriptions.png?v=2" alt="iPhone Duo の外側の画面（縦向き）。サブスクの一覧画面で、今月払う額と、これから1年で払う額、まもなく支払うサブスクが並んでいる" loading="lazy"></a>
+      <figcaption><b>外側の画面（縦向き）</b><span>1398 × 2034 ピクセル（PNG）。iPhone と同じ画面で表示</span><br><a href="/press/img/keepy_duo_outer_subscriptions.png?v=2">原寸を開く</a></figcaption>
+    </figure>
+
+    <h2>アプリアイコン</h2>
+    <p class="note">1024 × 1024 ピクセル（PNG）。<a href="/press/img/keepy_appicon_1024.png" style="color:var(--indigo);text-decoration:none;">原寸を開く</a></p>
+
+    <h2>プレスリリース全文</h2>
+    <div class="release">
+      <p class="rel-date">2026年10月20日</p>
+      <h3>サブスクや口座を家族に引き継げるアプリ「Keepy」が<br>折りたたみ iPhone「iPhone Duo」に対応</h3>
+
+      <p>個人で開発しているアプリ「Keepy（キーピー）」が、2026年10月20日に、Apple が9月9日（現地時間）に発表した折りたたみ iPhone「iPhone Duo」に対応しました（バージョン 2.3.3）。Keepy は、毎月引き落とされているサブスクや分割払い、カードや口座の記録を一冊にまとめ、もしものときに家族に見てもらえるようにしておくアプリです。</p>
+
+      <h4>iPhone Duo での見え方</h4>
+      <ul>
+        <li>内側の画面が横向きのときは、iPad と同じ画面で表示します（幅が足りないため、サイドバーは必要なときに呼び出す形です）</li>
+        <li>内側の画面が縦向きのときと、外側の画面は、iPhone と同じ画面で表示します</li>
+        <li>サブスクやカードなどの登録・編集の入力の途中で画面の形が切り替わっても、入力した内容は残ります</li>
+      </ul>
+
+      <h4>確認の状況</h4>
+      <p>Apple のシミュレータで、内側の画面（横向き・縦向き）と外側の画面の表示を確認しています。内側の画面を縦と横に切り替えたときに、入力の途中の内容（カードの登録画面）が残ることも確認しました。外側と内側を切り替える折りたたみの操作の確認は、実機が届いてから行います。</p>
+
+      <h4>あわせて整えたこと</h4>
+      <p>小さなボタンの押しやすさ、VoiceOver での読み上げ、文字や色の見やすさも整えました。</p>
+
+      <h4>提供概要</h4>
+      <ul>
+        <li>アプリ名：Keepy（キーピー）</li>
+        <li>配信開始：2026年8月23日</li>
+        <li>iPad 対応：2026年9月23日</li>
+        <li>iPhone Duo 対応：2026年10月20日（バージョン 2.3.3）</li>
+        <li>対応：iPhone / iPad（iOS 17.0 以上 / iPadOS 17.0 以上）</li>
+        <li>価格：無料（プレミアム機能：3,480円〔税込〕の買い切り）</li>
+        <li>提供者：森田 健太朗（個人事業主）</li>
+      </ul>
+    </div>
+
+    <div class="release">
+      <p class="rel-date">2026年9月24日</p>
+      <h3>もしものとき、家族が契約先を探し回らないように。<br>サブスクや口座をまとめて残せるアプリ「Keepy」が iPad にも対応</h3>
+
+      <p class="note"><a href="https://prtimes.jp/main/html/rd/p/000000001.000190055.html">PR TIMES で読む（よくあるご質問を含む全文）</a></p>
+
+      <p>個人で開発しているアプリ「Keepy（キーピー）」が、2026年9月23日に iPad に対応しました。Keepy は、毎月引き落とされているサブスクや分割払い、カードや口座の記録を一冊にまとめ、もしものときに家族に見てもらえるようにしておくアプリです。無料で始められ、プレミアム機能は3,480円（税込）の買い切りです。</p>
+
+      <h4>払い続けているものは、止めない限り止まらない</h4>
+      <p>サブスクや分割払いは、何もしなくても支払いが続きます。止めるには、どのサービスと契約しているのかを知っていなければなりません。</p>
+      <p>もし本人が説明できなくなったら、家族の手がかりは明細に並ぶ引き落としの名前だけです。明細の名前から契約先を一つずつ調べることになり、どこまで探せば終わるのかも分かりません。本人が Keepy に記録しておいた契約は、家族が Keepy を開けば分かります。</p>
+
+      <h4>もしものときは、家族への引き継ぎに</h4>
+      <ul>
+        <li>クレジットカード、銀行口座や保険などの資産、光熱費などの契約、大切な書類の保管場所も、同じ一冊に記録できます</li>
+        <li>かかりつけの病院、税理士、葬儀社などの連絡先を「医療」「法律・税務」「葬儀・お墓」「職場・取引先」「その他」に分けて残せます</li>
+        <li>家族に宛ててメッセージを書けます</li>
+        <li>解約や名義変更の手続きを、家族が一つずつ消し込めるチェックリストがあります</li>
+        <li>ペイディなどの後払いは、「解約」ではなく「残りを払い終える」ものとして、家族に「残りの支払いを清算してください」と伝わるようにします</li>
+      </ul>
+
+      <h4>家族用のパスコードで開くと、見るだけの画面に</h4>
+      <p>家族用のパスコードで開くと、見るだけの画面になり、追加・書き換え・削除はできません。手続きが済んだ印は付けられます。</p>
+      <p>サブスクと、カード・口座・契約・モノや書類などの記録は、それぞれ家族ごとに見せる・見せないを選べます（見せない記録も、チェックリストには件数だけ表示されます）。メッセージ、連絡先、チェックリストは、この設定に関係なく見られます。ほかの家族に宛てたメッセージは、タイトルと「このメッセージは○○さん宛てです」が表示され、本文は開けません。</p>
+
+      <h4>ふだんは、支払いの管理に</h4>
+      <ul>
+        <li>更新の数日前に通知します。登録して最初の更新のときや、しばらく答えていないときは「まだ使っていますか？」と聞き、「使ってない」と答えたサブスクには、また更新されることをお知らせします</li>
+        <li>解約すると年にいくら浮くかを表示します。縛り契約の期間内なら「縛り契約の解約金が別途かかる場合があります」も添えます</li>
+        <li>解約するときは、支払い方法に合わせて、App Store や Google Play の管理画面、携帯会社の会員ページ、解約方法の検索などへ案内します</li>
+        <li>支払いの記録があれば、毎月1日に先月のまとめを通知でお知らせします。1月1日には1年のまとめも届きます</li>
+      </ul>
+
+      <h4>iPad でも使えるようになりました</h4>
+      <p>縦向きでも横向きでも使えます。横向きなど画面の幅に余裕があるときは、左にサイドバーが並び、一覧と詳細を左右に並べたまま見られます。幅が足りないときは、サイドバーを必要なときに呼び出せます。画面を左右に分けて二つのアプリを並べる Split View にも対応しており、幅がさらに狭くなると iPhone と同じ画面になります。</p>
+      <p>契約の引き継ぎの話は、家族で並んで座ってすることもあります。iPhone を回して見せ合うより、大きな画面を一緒にのぞき込むほうが向いている場面がある、と考えました。</p>
+
+      <h4>Keepy には、記録を預かるサーバーがありません</h4>
+      <p>記録した内容は、端末の中で暗号化して保存します（AES-256）。アカウント登録はなく、利用状況の解析や広告の仕組みも入れていません。アプリが記録した内容を独自のサーバーへ送ることはありません。サービスのロゴを表示するときは、そのサービスのドメイン名（例：netflix.com）で、外部のロゴ配信サービスなどに画像を問い合わせます。通信が起きる場面は<a href="security.html#gate5">安全のしくみ</a>に全部書いています。</p>
+      <p>バックアップは、暗号化したファイルとして作ります。最初に一度バックアップを作ると、その後は記録を変えたあと、ホーム画面に戻るなどしてアプリを離れたときに、iCloud Drive へ自動で保存します（iCloud Drive が使えるとき。設定で止めることもできます）。好きな場所へ手動で書き出すこともできます。</p>
+
+      <h4>提供概要</h4>
+      <ul>
+        <li>アプリ名：Keepy（キーピー）</li>
+        <li>配信開始：2026年8月23日</li>
+        <li>iPad 対応：2026年9月23日</li>
+        <li>対応機種：iPhone / iPad（iOS 17.0 以上 / iPadOS 17.0 以上）</li>
+        <li>価格：無料（プレミアム機能：3,480円〔税込〕の買い切り）</li>
+        <li>提供者：森田 健太朗（個人事業主）</li>
+      </ul>
+    </div>
+
+    <div class="release">
+      <p class="rel-date">2026年8月23日</p>
+      <h3>「使っていないのに解約し忘れ」19.1%<br>サブスクや分割払いを家族に引き継げる iPhone アプリ「Keepy」を公開</h3>
+
+      <p>Keepy（運営責任者：森田健太朗）は、契約中のサブスクリプションや分割払い、カード・口座・保険などの情報を一冊にまとめ、もしものときに家族が引き継げる iPhone アプリ「Keepy（キーピー）」を、2026年8月23日に App Store で公開しました。</p>
+
+      <h4>開発の背景</h4>
+      <p>家計診断・相談サービス「オカネコ」の調査では、契約中のサブスクリプションに「ほとんど使っていないのに解約し忘れているものがある」と答えた人が 19.1% にのぼりました（株式会社400F・2025年12月・330人）。</p>
+      <p>支払いは自動で続く一方、どのサービスをいつ契約し、どのカードから引き落とされているかを把握しているのは本人だけ、という家庭は少なくありません。本人が説明できない状態のまま何かが起きると、残された家族は契約の全体像が分からず、解約も名義変更も手をつけられません。Keepy は「支払いの管理」と「家族への引き継ぎ」を同じ一冊で扱います。</p>
+
+      <h4>主な機能</h4>
+      <ul>
+        <li><b>続く支払いの一覧</b>：契約中のサービスと月額・年額の合計、次の更新日が一画面で分かる</li>
+        <li><b>更新前の確認</b>：更新の数日前に通知し、「まだ使っていますか？」と確認できる</li>
+        <li><b>お金まわりの記録</b>：カード・銀行口座・保険・契約・大切な書類の保管場所もまとめて管理</li>
+        <li><b>家族への引き継ぎ</b>：家族用パスコードを渡すと、見るだけの画面で中を確認してもらえる（サブスクと資産は家族ごとに出し分け）。手続きチェックリストと引き継ぎガイド（PDF）も作成できる</li>
+        <li><b>後払い・分割払いへの対応</b>：ペイディなど「解約するものではない支払い」は、家族に「残りの支払いを清算してください」と伝わるよう区別して扱う</li>
+      </ul>
+
+      <h4>プライバシー</h4>
+      <p>記録は利用者の端末の中に暗号化して保存します。開発者のサーバーはなく、登録した中身を開発者へ送信することはありません。通信が起きる場面（ロゴの取得・購入の確認・iCloud Drive へのバックアップなど）は<a href="security.html#gate5">安全のしくみ</a>に全部書いています。</p>
+    </div>
+
+    <h2>統計の出典</h2>
+    <p class="note">上記および当サイトで引用している調査は次のとおりです。</p>
+    <table class="spec">
+      <tr><th>19.1%</th><td>使っていないのに解約し忘れているものがある<br><span class="note">オカネコ（株式会社400F）／2025年12月6〜7日／330人</span></td></tr>
+      <tr><th>69.4%</th><td>サブスクの解約を検討した経験がある<br><span class="note">Appliv（ナイル株式会社）／2024年2月2〜7日／605人（調査実施＝ジャストシステム）</span></td></tr>
+      <tr><th>58.5%</th><td>解約により年1万円ほど節約できた<br><span class="note">Appliv（ナイル株式会社）／2024年2月2〜7日／605人（調査実施＝ジャストシステム）</span></td></tr>
+    </table>
+
+    <h2>お問い合わせ・提供元</h2>
+    <table class="spec">
+      <tr><th>提供元</th><td>Keepy（個人事業主）</td></tr>
+      <tr><th>運営責任者</th><td>森田 健太朗（Kentaro Morita）</td></tr>
+      <tr><th>連絡先</th><td><a href="mailto:info@keepy.jp">info@keepy.jp</a></td></tr>
+      <tr><th>所在地</th><td>ご請求があれば遅滞なく開示いたします</td></tr>
+    </table>
+    <p class="note" style="margin-top:14px;">編集部でお試しいただける場合は、プレミアム機能を無料でご利用いただける引き換えコードをお渡しできます。上記メールアドレスまでお気軽にお申しつけください。</p>
+
+    <h2>素材の利用について</h2>
+    <p class="note">このページの画像は、Keepy を紹介する記事での使用に限り、ご自由にお使いいただけます。サイズの調整やトリミングは差し支えありません。画面の文言や数値を書き換えるなど、実際のアプリと異なる印象になる加工はご遠慮ください。ご不明な点は info@keepy.jp までお問い合わせください。</p>
+
+  </div>
+
+  <footer>
+    <div class="footer-cta">
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6786194974"><img src="/img/badge-app-store-en-black.svg" width="132" height="44" lang="en" alt="Download on the App Store"></a>
+    </div>
+    <nav>
+      <a href="/keepy/">アプリ紹介</a>
+      <a href="start.html">使い始める</a>
+      <a href="manual.html">設定する</a>
+      <a href="family.html">ご家族の方へ</a>
+      <a href="security.html">安全のしくみ</a>
+      <a href="support.html">サポート</a>
+      <a href="features.html">機能を見る</a>
+      <a href="guide.html">引き継ぎガイド</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <p class="home"><a href="/">トップページ</a></p>
+    <p class="credit"><a href="https://logo.dev">Logos provided by Logo.dev</a></p>
+    <p>© 2026 Keepy</p>
+  </footer>
+
+  <script src="keepy.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c902b89275e499ea16642116c59d530"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

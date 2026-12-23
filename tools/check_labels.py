@@ -94,7 +94,7 @@ def load_allow():
 def site_labels():
     """ページごとに「」の中身を行番号つきで集める（HTML のタグは外す）"""
     out = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "keepy", "*.html"))):
         for n, line in enumerate(open(path, encoding="utf-8"), 1):
             plain = re.sub(r"<[^>]+>", "", line)
             attrs = " ".join(re.findall(r'(?:alt|aria-label)="([^"]*)"', line))

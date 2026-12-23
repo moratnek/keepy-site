@@ -1,0 +1,24 @@
+/* 事業者のページ（トップ・運営者情報・404・プレスの入口）の骨組み。
+   アプリのページ（/keepy/ など）は、それぞれの CSS を使う。
+   色の値は keepy/keepy.css と同じ。変えるときは両方を直す（tools/check_site.py が見る）。 */
+:root{--cream:#FBF7EF;--cream-deep:#F2EDE3;--ink:#26241F;--ink-soft:#57534B;--muted:#6E6A62;--line:#E8E4DC;
+--indigo:#3B5FCC;--indigo-tint:#EEF3FF;
+--sans:"BIZ UDPGothic",-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--indigo);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:4px}
+.nb{white-space:nowrap}
+h1{font-weight:700;letter-spacing:-.01em;line-height:1.2}
+h2{font-size:16px;font-weight:700;line-height:1.6}
+footer{background:var(--cream-deep);color:var(--muted);font-size:13px;text-align:center;padding:28px 24px}
+footer:has(.law){padding-top:16px} .law{margin-bottom:4px} .law a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--ink-soft)}
+.wrap{max-width:1008px;margin:0 auto;padding:0 24px}
+/* 運営者情報・404・プレスの入口（下のページ）で使う */
+.home a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--ink-soft)} .home{margin-bottom:4px} footer:has(.home){padding-top:16px}
+.mast{display:inline-flex;align-items:center;min-height:44px;font-size:20px;font-weight:700;color:var(--ink);text-decoration:none}
+.page{padding-top:40px;padding-bottom:88px} .page h1{font-size:36px;margin-top:40px}
+.en{color:var(--muted)} .h-en{font-size:16px;margin-top:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 32px;margin-top:40px}
+
+body{display:flex;flex-direction:column;min-height:100dvh} main{flex:1 0 auto;width:100%}

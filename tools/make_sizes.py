@@ -7,13 +7,13 @@ make_sizes.py — サイト用スクショの3サイズ生成＋HTML の width/h
     App Store 用の原本 1320×2868 も消えた（handoff_app「B の訂正」）。リポジトリに恒久保存する。
 
 使い方（keepy-site のルートで）:
-    python3 tools/make_sizes.py <原本.png(1320×2868)> <出力の基底パス>        # 例: images/ss_02_detail.png
-    python3 tools/make_sizes.py <原本.jpg> images/ss_notification.jpg         # 拡張子は基底パスに従う（jpg 可）
-    python3 tools/make_sizes.py --check                                        # 全ページの <img> 宣言と実寸を照合（ずれがあれば終了コード1）
+    python3 tools/make_sizes.py <原本.png(1320×2868)> <出力の基底パス>        # 例: keepy/images/ss_02_detail.png
+    python3 tools/make_sizes.py <原本.jpg> keepy/images/ss_notification.jpg         # 拡張子は基底パスに従う（jpg 可）
+    python3 tools/make_sizes.py --check                                        # keepy/ の全ページの <img> 宣言と実寸を照合（ずれがあれば終了コード1）
 
 寸法規則（2026-08-22 の実物から逆算・2026-09-02 実測で確認）:
     幅 750 / 422 / 211 の3枚＝ <basename>.<ext> / <basename>-422.<ext> / <basename>-211.<ext>
-    高さ＝ 750 → images/ は 1630・img/（manual・guide）は 1629（HTML の宣言に合わせる。1320×2868 の比では 1629.5）
+    高さ＝ 750 → keepy/images/ は 1630・keepy/img/（manual・guide）は 1629（HTML の宣言に合わせる。1320×2868 の比では 1629.5）
           422 → 917・211 → 458（四捨五入）
     リサイズは LANCZOS・**シャープ処理はしない**（2026-08-05 に4回作り直した結論＝目視で Kentaro 確定）
 ⚠️ 原本は必ず `~/Desktop/Keepy/サイト撮影/<日付>/` 等の永続パスに残す（scratchpad に置かない）。
@@ -27,7 +27,7 @@ WIDTHS = (750, 422, 211)
 
 def height_for(width, base_rel):
     if width == 750:
-        return 1629 if base_rel.startswith("img/") else 1630   # img/manual・img/guide は 1629、images/ は 1630（HTML の宣言どおり）
+        return 1629 if base_rel.startswith("keepy/img/") else 1630   # keepy/img/manual・keepy/img/guide は 1629、keepy/images/ は 1630（HTML の宣言どおり）
     return round(SRC_SIZE[1] * width / SRC_SIZE[0])
 
 def make(src, base_rel):
@@ -56,18 +56,20 @@ ATTR = re.compile(r'(\w+)="([^"]*)"')
 SRCSET = re.compile(r'([^\s,]+)\s+(\d+)w')
 
 def dims(rel):
-    p = os.path.join(ROOT, rel.split("?")[0].lstrip("/"))
+    """/ から始まる参照はサイトのいちばん上から、それ以外は keepy/ から見る"""
+    rel = rel.split("?")[0]
+    p = os.path.join(ROOT, rel[1:]) if rel.startswith("/") else os.path.join(ROOT, "keepy", rel)
     return Image.open(p).size if os.path.exists(p) else None
 
 def check():
     problems = 0; checked = 0
-    for fn in sorted(os.listdir(ROOT)):
+    for fn in sorted(os.listdir(os.path.join(ROOT, "keepy"))):
         if not fn.endswith(".html"): continue
-        html = open(os.path.join(ROOT, fn), encoding="utf-8").read()
+        html = open(os.path.join(ROOT, "keepy", fn), encoding="utf-8").read()
         for tag in IMG_TAG.findall(html):
             a = dict(ATTR.findall(tag))
             src = a.get("src", "")
-            if not src or src.startswith("http") or "width" not in a: continue
+            if not src or src.startswith("http") or src.endswith(".svg") or "width" not in a: continue
             d = dims(src)
             if d is None: print(f"❌ {fn}: {src} が無い"); problems += 1; continue
             checked += 1
@@ -78,7 +80,7 @@ def check():
                 if cd is None: print(f"❌ {fn}: srcset {cand} が無い"); problems += 1; continue
                 checked += 1
                 if cd[0] != int(w): print(f"❌ {fn}: srcset {cand} は {cd[0]}px 幅（宣言 {w}w）"); problems += 1
-    print(f"対象＝{ROOT} の *.html の <img>（width 宣言あり）＋srcset 候補・{checked} 枚 ／ 除外＝外部 URL・width 宣言なし")
+    print(f"対象＝{ROOT}/keepy の *.html の <img>（width 宣言あり）＋srcset 候補・{checked} 枚 ／ 除外＝外部 URL・width 宣言なし")
     print("✅ 宣言と実寸は全部一致" if problems == 0 else f"❌ ずれ {problems} 件")
     sys.exit(1 if problems else 0)
 
